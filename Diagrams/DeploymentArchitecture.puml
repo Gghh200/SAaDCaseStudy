@@ -1,0 +1,62 @@
+@startuml System Boundary
+
+rectangle Tutor << Tutor >> as "Record / correct student attendance
+View attendance correction history"
+
+rectangle AuthorizedUser << Authorized User >> as "Correct student attendance
+View attendance records 
+View semester attendance trends
+View individual student attendance report
+View attendance correction history"
+
+rectangle Time << Time >> as "Finalize session once it has finished"
+
+rectangle AuthorizedAcademicUser << "Authorized Academic User" >> as "View cohort / student attendance trends and reports
+View accessible attendance indicators"
+
+rectangle Student << Student >> as "Log and view attendance
+Get class alerts
+View attendance compliance status"
+
+rectangle ModuleLeader << Module Leader >> as "View weekly module attendance summary 
+View student weekly module trend
+View module attendance report
+View module escalation flags"
+
+rectangle AcademicAdviser << Academic Adviser >> as "View attendance trends"
+
+rectangle Administrator << Administrator >> as "Create users
+Allocate user roles
+Maintain academic structure data"
+
+rectangle UserWithMultipleRoles << User with Multiple Roles >> as "Access Functions Across Multiple Roles"
+
+rectangle User << User >> as "Access user support"
+
+rectangle CourseLeader << Course Leader >> as "View course attendance summary 
+View student weekly course trend
+View course escalation flags"
+
+rectangle {
+    rectangle AttendanceMonitoringSystem << Attendance Monitoring System >> as "Process data and serve requests to facilitate use cases"
+    rectangle DataBase << DataBase >> as "Holds all relevant data"
+
+    AttendanceMonitoringSystem <-> DataBase :Accesses and amends data
+}
+
+AttendanceMonitoringSystem <-- Tutor :View relevant content and maintain attendance data
+User <-- AttendanceMonitoringSystem :Access support
+AttendanceMonitoringSystem --> Student :Log attendance and view compliance
+
+AttendanceMonitoringSystem <-- Student :Get class notification
+AttendanceMonitoringSystem <-- Time :Finalize session
+AttendanceMonitoringSystem <-- ModuleLeader :View module information
+AttendanceMonitoringSystem <-- AcademicAdviser :View attendance trends
+
+CourseLeader --> AttendanceMonitoringSystem :View course attendance summary, weekly student trends and escalation flags
+AuthorizedUser --> AttendanceMonitoringSystem :View relevant content and maintain attendance data
+AuthorizedAcademicUser --> AttendanceMonitoringSystem :View attendance records, tends and accessible indicators
+Administrator --> AttendanceMonitoringSystem :Maintain and creates users
+UserWithMultipleRoles --> AttendanceMonitoringSystem :Access functions from all their roles
+
+@enduml 

@@ -1,0 +1,28 @@
+@startuml Deployment Architecture
+
+
+rectangle AttendanceMonitoringSystem as "Attendance Monitoring System" {
+    rectangle Modules #line.dashed {
+        rectangle StudentsModule << Students Module >> as "Handles students viewing and logging attendance
+        Handles class notifications"
+
+        rectangle AdministrativeModule << Administrative Module >> as "Handles user creation and roles"
+
+        rectangle StudentAttendanceManagementModule << Attendance Management Module >> as "Handles staff editing student attendance
+        Handles viewing current and pervious student attendance and metrics"
+
+        rectangle CourseManagementModule << Course Management Module >> as "Handles viewing course metrics"
+
+        rectangle ModuleManagementModule << Module Management Module >> as "Handles viewing module metrics"
+
+        rectangle SupportModule << Support Module >> as "Handles support material"
+
+    }
+    rectangle DataAccessLayer << DataAccessLayer >> as "                                                                                                                            Interfaces with the database                                                                                                                            "
+}
+rectangle Database << Database >> as "Holds relevant data"
+
+
+Modules ---[hidden] DataAccessLayer
+DataAccessLayer <---> Database
+@enduml
