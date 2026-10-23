@@ -1,62 +1,82 @@
-@startuml System Boundary
+@startuml Deployment Architecture
 
-rectangle Tutor << Tutor >> as "Record / correct student attendance
-View attendance correction history"
+person Administrator [
+    <b>Administrator
+    ---
+    Responsible for user creation, role allocation among other responsibilities
+]
 
-rectangle AuthorizedUser << Authorized User >> as "Correct student attendance
-View attendance records 
-View semester attendance trends
-View individual student attendance report
-View attendance correction history"
+person Student [
+    <b> Student
+    ---
+    Part of a course and takes different modules associated with the course
+]
 
-rectangle Time << Time >> as "Finalize session once it has finished"
+person GeneralUsers [
+    <b> General Users
+    ---
+    Access the system, receive adequate usage support 
+    Use the functions available to their assigned role
+]
 
-rectangle AuthorizedAcademicUser << "Authorized Academic User" >> as "View cohort / student attendance trends and reports
-View accessible attendance indicators"
+person ModuleLeader [
+    <b> Module Leader
+    ---
+    Responsible for designing and coordinating delivery of the module
+]
 
-rectangle Student << Student >> as "Log and view attendance
-Get class alerts
-View attendance compliance status"
+person Tutor [
+    <b> Tutor
+    ---
+    Responsible for delivering a lecture or tutorial/lab
+]
 
-rectangle ModuleLeader << Module Leader >> as "View weekly module attendance summary 
-View student weekly module trend
-View module attendance report
-View module escalation flags"
+person CourseLeader [
+    <b> Course Leader
+    ---
+    Leads a course and is responsible for overall course delivery
+]
 
-rectangle AcademicAdviser << Academic Adviser >> as "View attendance trends"
+person AcademicAdviser[
+    <b> Academic Adviser
+    ---
+    Mentors a set of students in their academic journey
+]
 
-rectangle Administrator << Administrator >> as "Create users
-Allocate user roles
-Maintain academic structure data"
 
-rectangle UserWithMultipleRoles << User with Multiple Roles >> as "Access Functions Across Multiple Roles"
+package System {
+    rectangle AttendanceMonitoringSystem [
+        <b> Attendance Monitoring System
+        ---
+        Process data and serve requests to facilitate use cases
+    ]
 
-rectangle User << User >> as "Access user support"
+    rectangle ExternalSystems [
+        <b> External Systems
+        ---
+        Student enrolment, 
+        Timetabling, 
+        Academic staff allocation
+    ]
 
-rectangle CourseLeader << Course Leader >> as "View course attendance summary 
-View student weekly course trend
-View course escalation flags"
+    ExternalSystems <. AttendanceMonitoringSystem :Retrieve data
 
-rectangle {
-    rectangle AttendanceMonitoringSystem << Attendance Monitoring System >> as "Process data and serve requests to facilitate use cases"
-    rectangle DataBase << DataBase >> as "Holds all relevant data"
+    Database Database [
+        <b> Database
+        ---
+        Holds relevant data
+    ]
 
-    AttendanceMonitoringSystem <-> DataBase :Accesses and amends data
+    AttendanceMonitoringSystem <..> Database :Reads/Writes data
 }
 
-AttendanceMonitoringSystem <-- Tutor :View relevant content and maintain attendance data
-User <-- AttendanceMonitoringSystem :Access support
-AttendanceMonitoringSystem --> Student :Log attendance and view compliance
+Student <.. AttendanceMonitoringSystem :Get class notification
+Student ..> AttendanceMonitoringSystem :Log attendance and view compliance
+GeneralUsers ..> AttendanceMonitoringSystem :Access support
+AcademicAdviser ..> AttendanceMonitoringSystem :View attendance trends
+CourseLeader ..> AttendanceMonitoringSystem :View course attendance summary, weekly attendance trends and escalation flags
+Tutor ..> AttendanceMonitoringSystem :Review and maintain student attendance
+Administrator .> AttendanceMonitoringSystem :Maintain and creates users
+AttendanceMonitoringSystem <.. ModuleLeader :View module attendance summary, weekly attendance trends and escalation flags
 
-AttendanceMonitoringSystem <-- Student :Get class notification
-AttendanceMonitoringSystem <-- Time :Finalize session
-AttendanceMonitoringSystem <-- ModuleLeader :View module information
-AttendanceMonitoringSystem <-- AcademicAdviser :View attendance trends
-
-CourseLeader --> AttendanceMonitoringSystem :View course attendance summary, weekly student trends and escalation flags
-AuthorizedUser --> AttendanceMonitoringSystem :View relevant content and maintain attendance data
-AuthorizedAcademicUser --> AttendanceMonitoringSystem :View attendance records, tends and accessible indicators
-Administrator --> AttendanceMonitoringSystem :Maintain and creates users
-UserWithMultipleRoles --> AttendanceMonitoringSystem :Access functions from all their roles
-
-@enduml 
+@enduml

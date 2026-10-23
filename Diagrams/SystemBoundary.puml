@@ -1,0 +1,76 @@
+@startuml System Boundary
+
+person AcademicAdviser[
+    <b> Academic Adviser
+    ---
+    Mentors a set of students in their academic journey
+]
+
+person Student [
+    <b> Student
+    ---
+    Part of a course and takes different modules associated with the course
+]
+
+person Administrator [
+    <b>Administrator
+    ---
+    Responsible for user creation, role allocation among other responsibilities
+]
+
+person GeneralUsers [
+    <b> General Users
+    ---
+    Access the system, receive adequate usage support 
+    Use the functions available to their assigned role
+]
+
+person Tutor [
+    <b> Tutor
+    ---
+    Responsible for delivering a lecture or tutorial/lab
+]
+
+person ModuleLeader [
+    <b> Module Leader
+    ---
+    Responsible for designing and coordinating delivery of the module
+]
+
+person CourseLeader [
+    <b> Course Leader
+    ---
+    Leads a course and is responsible for overall course delivery
+]
+
+package System {
+    rectangle AttendanceMonitoringSystem [
+        <b> Attendance Monitoring System
+        ---
+        Process data and serve requests to facilitate use cases
+    ]
+
+    rectangle ExternalSystems [
+        <b> External Systems
+        ---
+        Student enrolment, 
+        Timetabling, 
+        Academic staff allocation
+    ]
+
+    ExternalSystems <. AttendanceMonitoringSystem :Retrieve data
+}
+
+
+AttendanceMonitoringSystem <. Student :Get class notification
+AttendanceMonitoringSystem .> Student :Log attendance and view compliance
+
+AttendanceMonitoringSystem <.. AcademicAdviser :View attendance trends
+AttendanceMonitoringSystem <.. GeneralUsers :Access support
+AttendanceMonitoringSystem <.. ModuleLeader :View module attendance summary, weekly attendance trends and escalation flags
+
+CourseLeader ..> AttendanceMonitoringSystem :View course attendance summary, weekly attendance trends and escalation flags
+Tutor ..> AttendanceMonitoringSystem :Review and maintain student attendance
+Administrator ..> AttendanceMonitoringSystem :Maintain and creates users
+
+@enduml 

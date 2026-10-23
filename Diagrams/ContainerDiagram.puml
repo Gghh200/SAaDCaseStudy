@@ -1,28 +1,118 @@
-@startuml Deployment Architecture
+@startuml Container Diagram
+
+person Administrator [
+    <b>Administrator
+    ---
+    Responsible for user creation, role allocation among other responsibilities
+]
+
+person Student [
+    <b> Student
+    ---
+    Part of a course and takes different modules associated with the course
+]
+
+person GeneralUsers [
+    <b> General Users
+    ---
+    Access the system, receive adequate usage support 
+    Use the functions available to their assigned role
+]
+
+person ModuleLeader [
+    <b> Module Leader
+    ---
+    Responsible for designing and coordinating delivery of the module
+]
+
+person Tutor [
+    <b> Tutor
+    ---
+    Responsible for delivering a lecture or tutorial/lab
+]
+
+person CourseLeader [
+    <b> Course Leader
+    ---
+    Leads a course and is responsible for overall course delivery
+]
+
+person AcademicAdviser[
+    <b> Academic Adviser
+    ---
+    Mentors a set of students in their academic journey
+]
 
 
-rectangle AttendanceMonitoringSystem as "Attendance Monitoring System" {
-    rectangle Modules #line.dashed {
-        rectangle StudentsModule << Students Module >> as "Handles students viewing and logging attendance
-        Handles class notifications"
+package System {
+    rectangle AttendanceMonitoringSystem as "Attendance Monitoring System" {
+        rectangle Modules #line.dashed {
+            rectangle AttendanceManagementModule [
+                <b> Attendance Management Module
+                ---
+                Handles staff editing student attendance
+                Handles viewing current and pervious student attendance and metrics
+            ]
 
-        rectangle AdministrativeModule << Administrative Module >> as "Handles user creation and roles"
+            rectangle SupportModule [
+                <b> Support Module
+                ---
+                Provides access to the support material
+            ]
 
-        rectangle StudentAttendanceManagementModule << Attendance Management Module >> as "Handles staff editing student attendance
-        Handles viewing current and pervious student attendance and metrics"
+            rectangle StudentsModule [
+                <b> Students Module
+                ---
+                Handles students viewing and logging attendance
+                Handles class notification
+            ]
 
-        rectangle CourseManagementModule << Course Management Module >> as "Handles viewing course metrics"
+            rectangle AdministrativeModule [
+                <b> Administrative Module
+                ---
+                Handles user creation, roles and other administrative tasks
+            ]
 
-        rectangle ModuleManagementModule << Module Management Module >> as "Handles viewing module metrics"
-
-        rectangle SupportModule << Support Module >> as "Handles support material"
-
+        }
+        rectangle DataAccessLayer [
+                <b> Data Access Layer
+                ---
+                Interfaces with the database
+            ]
     }
-    rectangle DataAccessLayer << DataAccessLayer >> as "                                                                                                                            Interfaces with the database                                                                                                                            "
+
+    rectangle ExternalSystems [
+        <b> External Systems
+        ---
+        Student enrolment, 
+        Timetabling, 
+        Academic staff allocation
+    ]
+
+    ExternalSystems <. AttendanceMonitoringSystem :Retrieve data
+
+    Database Database [
+        <b> Database
+        ---
+        Holds relevant data
+    ]
+
+    Modules --[hidden] DataAccessLayer
+    DataAccessLayer <..> Database :Reads/Writes data
+    AttendanceManagementModule <..> DataAccessLayer :Requests/Receives data
+    SupportModule <..> DataAccessLayer :Requests/Receives data
+    AdministrativeModule <..> DataAccessLayer :Requests/Receives data
+    StudentsModule <..> DataAccessLayer :Requests/Receives data
+
 }
-rectangle Database << Database >> as "Holds relevant data"
 
+Student <.. StudentsModule :Get class notification
+Student ..> StudentsModule :Log attendance and view compliance
+GeneralUsers ..> SupportModule :Access support
+AcademicAdviser ..> AttendanceManagementModule :View attendance trends
+CourseLeader ..> AttendanceManagementModule :View course attendance summary, weekly attendance trends and escalation flags
+Tutor ..> AttendanceManagementModule :Review and maintain student attendance
+Administrator ..> AdministrativeModule :Maintain and creates users
+AttendanceManagementModule <.. ModuleLeader :View module attendance summary, weekly attendance trends and escalation flags
 
-Modules ---[hidden] DataAccessLayer
-DataAccessLayer <---> Database
 @enduml
