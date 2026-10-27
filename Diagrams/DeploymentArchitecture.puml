@@ -50,8 +50,9 @@ package System {
         ---
         Process data and serve requests to facilitate use cases
     ]
+}
 
-    rectangle ExternalSystems [
+rectangle ExternalSystems [
         <b> External Systems
         ---
         Student enrolment, 
@@ -68,7 +69,6 @@ package System {
     ]
 
     AttendanceMonitoringSystem <..> Database :Reads/Writes data
-}
 
 Student <.. AttendanceMonitoringSystem :Get class notification
 Student ..> AttendanceMonitoringSystem :Log attendance and view compliance
@@ -77,6 +77,6 @@ AcademicAdviser ..> AttendanceMonitoringSystem :View attendance trends
 CourseLeader ..> AttendanceMonitoringSystem :View course attendance summary, weekly attendance trends and escalation flags
 Tutor ..> AttendanceMonitoringSystem :Review and maintain student attendance
 Administrator .> AttendanceMonitoringSystem :Maintain and creates users
-AttendanceMonitoringSystem <.. ModuleLeader :View module attendance summary, weekly attendance trends and escalation flags
+ModuleLeader ..> AttendanceMonitoringSystem :View module attendance summary, weekly attendance trends and escalation flags
 
 @enduml

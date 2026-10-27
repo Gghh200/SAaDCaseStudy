@@ -81,30 +81,30 @@ package System {
             ]
     }
 
-    rectangle ExternalSystems [
-        <b> External Systems
-        ---
-        Student enrolment, 
-        Timetabling, 
-        Academic staff allocation
-    ]
-
-    ExternalSystems <. AttendanceMonitoringSystem :Retrieve data
-
-    Database Database [
-        <b> Database
-        ---
-        Holds relevant data
-    ]
-
     Modules --[hidden] DataAccessLayer
-    DataAccessLayer <..> Database :Reads/Writes data
     AttendanceManagementModule <..> DataAccessLayer :Requests/Receives data
     SupportModule <..> DataAccessLayer :Requests/Receives data
     AdministrativeModule <..> DataAccessLayer :Requests/Receives data
     StudentsModule <..> DataAccessLayer :Requests/Receives data
 
 }
+
+ rectangle ExternalSystems [
+    <b> External Systems
+    ---
+    Student enrolment, 
+    Timetabling, 
+    Academic staff allocation
+]
+
+Database Database [
+    <b> Database
+    ---
+    Holds relevant data
+]
+
+ExternalSystems <. AttendanceMonitoringSystem :Retrieve data
+DataAccessLayer <..> Database :Reads/Writes data
 
 Student <.. StudentsModule :Get class notification
 Student ..> StudentsModule :Log attendance and view compliance

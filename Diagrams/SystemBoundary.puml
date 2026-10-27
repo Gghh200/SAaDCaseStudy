@@ -43,14 +43,7 @@ person CourseLeader [
     Leads a course and is responsible for overall course delivery
 ]
 
-package System {
-    rectangle AttendanceMonitoringSystem [
-        <b> Attendance Monitoring System
-        ---
-        Process data and serve requests to facilitate use cases
-    ]
-
-    rectangle ExternalSystems [
+rectangle ExternalSystems [
         <b> External Systems
         ---
         Student enrolment, 
@@ -58,9 +51,15 @@ package System {
         Academic staff allocation
     ]
 
-    ExternalSystems <. AttendanceMonitoringSystem :Retrieve data
+package System {
+    rectangle AttendanceMonitoringSystem [
+        <b> Attendance Monitoring System
+        ---
+        Process data and serve requests to facilitate use cases
+    ]
 }
 
+ExternalSystems <. AttendanceMonitoringSystem :Retrieve data
 
 AttendanceMonitoringSystem <. Student :Get class notification
 AttendanceMonitoringSystem .> Student :Log attendance and view compliance
