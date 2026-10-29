@@ -6,17 +6,17 @@ person Administrator [
     Responsible for user creation, role allocation among other responsibilities
 ]
 
-person Student [
-    <b> Student
-    ---
-    Part of a course and takes different modules associated with the course
-]
-
 person GeneralUsers [
     <b> General Users
     ---
     Access the system, receive adequate usage support 
     Use the functions available to their assigned role
+]
+
+person Student [
+    <b> Student
+    ---
+    Part of a course and takes different modules associated with the course
 ]
 
 person ModuleLeader [
@@ -43,22 +43,9 @@ person AcademicAdviser[
     Mentors a set of students in their academic journey
 ]
 
-
 package System {
     rectangle AttendanceMonitoringSystem as "Attendance Monitoring System" {
         rectangle Modules #line.dashed {
-            rectangle AttendanceManagementModule [
-                <b> Attendance Management Module
-                ---
-                Handles staff editing student attendance
-                Handles viewing current and pervious student attendance and metrics
-            ]
-
-            rectangle SupportModule [
-                <b> Support Module
-                ---
-                Provides access to the support material
-            ]
 
             rectangle StudentsModule [
                 <b> Students Module
@@ -67,7 +54,26 @@ package System {
                 Handles class notification
             ]
 
-            rectangle AdministrativeModule [
+            rectangle StaffModule [
+                <b> Staff Module
+                ---
+                Handles staff editing student attendance
+                Handles viewing current and pervious student attendance and metrics
+            ]
+
+            rectangle AttendanceManagementModule [
+                <b> Attendance Management Module
+                ---
+                Handles the requests to update attendance
+            ]
+
+            rectangle SupportModule [
+                <b> Support Module
+                ---
+                Provides access to the support material
+            ]
+
+                        rectangle AdministrativeModule [
                 <b> Administrative Module
                 ---
                 Handles user creation, roles and other administrative tasks
@@ -81,11 +87,11 @@ package System {
             ]
     }
 
-    Modules --[hidden] DataAccessLayer
-    AttendanceManagementModule <..> DataAccessLayer :Requests/Receives data
-    SupportModule <..> DataAccessLayer :Requests/Receives data
+    StudentsModule <..> AttendanceManagementModule :Sends and receives attendance data
+    StaffModule <..> AttendanceManagementModule :Sends and receives attendance data
     AdministrativeModule <..> DataAccessLayer :Requests/Receives data
-    StudentsModule <..> DataAccessLayer :Requests/Receives data
+    SupportModule <..> DataAccessLayer :Requests/Receives data
+    AttendanceManagementModule <..> DataAccessLayer :Requests/Receives data
 
 }
 
@@ -106,13 +112,13 @@ Database Database [
 ExternalSystems <. AttendanceMonitoringSystem :Retrieve data
 DataAccessLayer <..> Database :Reads/Writes data
 
+Administrator ..> AdministrativeModule :Maintain and creates users
+SupportModule .> GeneralUsers :Access support
+AcademicAdviser ..> StaffModule :View attendance trends
+CourseLeader ..> StaffModule :View course attendance summary, weekly attendance trends and escalation flags
+Tutor ..> StaffModule :Review and maintain student attendance
+ModuleLeader ..> StaffModule :View module attendance summary, weekly attendance trends and escalation flags
 Student <.. StudentsModule :Get class notification
 Student ..> StudentsModule :Log attendance and view compliance
-GeneralUsers ..> SupportModule :Access support
-AcademicAdviser ..> AttendanceManagementModule :View attendance trends
-CourseLeader ..> AttendanceManagementModule :View course attendance summary, weekly attendance trends and escalation flags
-Tutor ..> AttendanceManagementModule :Review and maintain student attendance
-Administrator ..> AdministrativeModule :Maintain and creates users
-AttendanceManagementModule <.. ModuleLeader :View module attendance summary, weekly attendance trends and escalation flags
 
 @enduml
