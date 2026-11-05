@@ -1,0 +1,34 @@
+@startuml System Boundary
+
+person Student [
+    <b> Student
+    ---
+    Part of a course and takes different modules associated with the course
+]
+person Tutor [
+    <b> Tutor
+    ---
+    Responsible for delivering a lecture or tutorial/lab
+]
+
+rectangle ExternalSystems [
+        <b> External Systems
+        ---
+        Student enrolment, 
+        Timetabling, 
+        Academic staff allocation
+    ]
+
+rectangle AttendanceMonitoringSystem <<ASP.NET 10>> [
+    <b> Attendance Monitoring System
+    ---
+    Process data and serve requests to facilitate use cases
+]
+
+ExternalSystems <. AttendanceMonitoringSystem :Retrieve data
+
+Student ..> AttendanceMonitoringSystem :Log attendance
+
+Tutor ..> AttendanceMonitoringSystem :Review and maintain student attendance
+
+@enduml 
