@@ -48,7 +48,7 @@ rectangle ExternalSystems [
         ---
         Student enrolment, 
         Timetabling, 
-        Academic staff allocation
+        Academic Tutor allocation
     ]
 
 package System {

@@ -19,17 +19,17 @@
             <input type="hidden" asp-for="StudentNumber" />
 
             <div class="mb-3">
-                <label asp-for="StaffNumber" class="form-label">Select Academic Supervisor <span class="text-danger">*</span></label>
-                <select asp-for="StaffNumber" class="form-select" required>
+                <label asp-for="TutorNumber" class="form-label">Select Academic Supervisor <span class="text-danger">*</span></label>
+                <select asp-for="TutorNumber" class="form-select" required>
                     <option value="">-- Choose Supervisor --</option>
                     @foreach (var s in Model.AvailableSupervisors)
                     {
-                        <option value="@s.StaffNumber">
-                            @s.FullName (@s.StaffNumber) - @s.EmploymentType [@string.Join(", ", s.EligibleRoles)]
+                        <option value="@s.TutorNumber">
+                            @s.FullName (@s.TutorNumber) - @s.EmploymentType [@string.Join(", ", s.EligibleRoles)]
                         </option>
                     }
                 </select>
-                <span asp-validation-for="StaffNumber" class="text-danger"></span>
+                <span asp-validation-for="TutorNumber" class="text-danger"></span>
             </div>
 
             <div class="row g-3 mb-3">

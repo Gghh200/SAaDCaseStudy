@@ -19,9 +19,9 @@ public class AcademicSupervisorsController : Controller
         return View(supervisors);
     }
 
-    public IActionResult Details(string staffNumber)
+    public IActionResult Details(string TutorNumber)
     {
-        var supervisor = _supervisorService.GetSupervisor(staffNumber);
+        var supervisor = _supervisorService.GetSupervisor(TutorNumber);
         if (supervisor is null)
         {
             return View("SupervisorNotFound");
@@ -66,7 +66,7 @@ public class AcademicSupervisorsController : Controller
         if (!result.Succeeded)
         {
             ModelState.AddModelError(
-                nameof(AcademicSupervisor.StaffNumber),
+                nameof(AcademicSupervisor.TutorNumber),
                 result.ErrorMessage!);
 
             return View(supervisor);
@@ -74,7 +74,7 @@ public class AcademicSupervisorsController : Controller
 
         return RedirectToAction(
             nameof(Details),
-            new { staffNumber = supervisor.StaffNumber });
+            new { TutorNumber = supervisor.TutorNumber });
     }
 
     public IActionResult SupervisoryTeam(string studentNumber)
@@ -91,7 +91,7 @@ public class AcademicSupervisorsController : Controller
         var items = assignments.Select(a => new SupervisoryTeamItemViewModel
         {
             Assignment = a,
-            Supervisor = _supervisorService.GetSupervisor(a.SupervisorStaffNumber)
+            Supervisor = _supervisorService.GetSupervisor(a.TutorId)
         }).ToList();
 
         var viewModel = new SupervisoryTeamViewModel
@@ -135,7 +135,7 @@ public class AcademicSupervisorsController : Controller
 
         var (outcome, errorMessage) = _supervisorService.AssignSupervisor(
             model.StudentNumber,
-            model.StaffNumber,
+            model.TutorNumber,
             model.Role,
             model.StartDate,
             model.ExceptionAuthorised);

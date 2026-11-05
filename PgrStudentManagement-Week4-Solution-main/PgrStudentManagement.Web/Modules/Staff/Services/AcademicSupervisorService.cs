@@ -23,13 +23,13 @@ public class AcademicSupervisorService
             .GetAcademicSupervisors()
             .OrderBy(s => s.LastName)
             .ThenBy(s => s.FirstName)
-            .ThenBy(s => s.StaffNumber)
+            .ThenBy(s => s.TutorNumber)
             .ToList();
     }
 
-    public AcademicSupervisor? GetSupervisor(string staffNumber)
+    public AcademicSupervisor? GetSupervisor(string TutorNumber)
     {
-        return _supervisorStorage.GetAcademicSupervisor(staffNumber);
+        return _supervisorStorage.GetAcademicSupervisor(TutorNumber);
     }
 
     public StudentSummary? GetStudentSummary(string studentNumber)
@@ -39,14 +39,14 @@ public class AcademicSupervisorService
 
     public (bool Succeeded, string? ErrorMessage, AcademicSupervisor? Supervisor) CreateSupervisor(AcademicSupervisor supervisor)
     {
-        if (string.IsNullOrWhiteSpace(supervisor.StaffNumber))
+        if (string.IsNullOrWhiteSpace(supervisor.TutorNumber))
         {
-            return (false, "Staff number is required", null);
+            return (false, "Tutor number is required", null);
         }
 
-        if (_supervisorStorage.StaffNumberExists(supervisor.StaffNumber))
+        if (_supervisorStorage.TutorNumberExists(supervisor.TutorNumber))
         {
-            return (false, "An Academic Supervisor with this staff number already exists", null);
+            return (false, "An Academic Supervisor with this Tutor number already exists", null);
         }
 
         // Set default role eligibility based on employment type and training if none specified
@@ -67,7 +67,7 @@ public class AcademicSupervisorService
         return (true, null, supervisor);
     }
 
-    public IReadOnlyList<SupervisoryAssignment> GetAssignmentsForStudent(string studentNumber)
+    public IReadOnlyList<Tutor> GetAssignmentsForStudent(string studentNumber)
     {
         return _supervisorStorage.GetAssignmentsForStudent(studentNumber)
             .OrderByDescending(a => a.Current)
@@ -78,7 +78,7 @@ public class AcademicSupervisorService
 
     public (AssignmentOutcome Outcome, string? ErrorMessage) AssignSupervisor(
         string studentNumber,
-        string staffNumber,
+        string TutorNumber,
         SupervisoryRole role,
         DateTime startDate,
         bool exceptionAuthorised)
@@ -89,7 +89,7 @@ public class AcademicSupervisorService
             return (AssignmentOutcome.StudentNotFound, "Student not found");
         }
 
-        var supervisor = _supervisorStorage.GetAcademicSupervisor(staffNumber);
+        var supervisor = _supervisorStorage.GetAcademicSupervisor(TutorNumber);
         if (supervisor is null)
         {
             return (AssignmentOutcome.SupervisorNotFound, "Academic Supervisor not found");
@@ -117,7 +117,7 @@ public class AcademicSupervisorService
 
         // BR15: Duplicate active assignment check
         if (currentAssignments.Any(a =>
-            string.Equals(a.SupervisorStaffNumber, staffNumber, StringComparison.OrdinalIgnoreCase) &&
+            string.Equals(a.TutorId, TutorNumber, StringComparison.OrdinalIgnoreCase) &&
             a.Role == role))
         {
             return (AssignmentOutcome.DuplicateAssignment,
@@ -139,17 +139,17 @@ public class AcademicSupervisorService
                 "A fourth supervisor requires an authorised exception.");
         }
 
-        var assignment = new SupervisoryAssignment
+        var assignment = new Tutor
         {
             StudentNumber = studentNumber,
-            SupervisorStaffNumber = staffNumber,
+            TutorId = TutorNumber,
             Role = role,
             StartDate = startDate,
             EndDate = null,
             ExceptionAuthorised = exceptionAuthorised
         };
 
-        _supervisorStorage.AddSupervisoryAssignment(assignment);
+        _supervisorStorage.AddTutor(assignment);
 
         return (AssignmentOutcome.Created, null);
     }
@@ -170,7 +170,7 @@ public class AcademicSupervisorService
         }
         else
         {
-            var dosSupervisor = _supervisorStorage.GetAcademicSupervisor(dosAssignment.SupervisorStaffNumber);
+            var dosSupervisor = _supervisorStorage.GetAcademicSupervisor(dosAssignment.TutorId);
             if (dosSupervisor?.EmploymentType != SupervisorEmploymentType.InstitutionEmployed)
             {
                 issues.Add("Director of Studies must be institution-employed.");
@@ -184,7 +184,7 @@ public class AcademicSupervisorService
         }
         else
         {
-            var firstSupervisor = _supervisorStorage.GetAcademicSupervisor(firstSupervisorAssignment.SupervisorStaffNumber);
+            var firstSupervisor = _supervisorStorage.GetAcademicSupervisor(firstSupervisorAssignment.TutorId);
             if (firstSupervisor?.EmploymentType != SupervisorEmploymentType.InstitutionEmployed)
             {
                 issues.Add("First Supervisor must be institution-employed.");

@@ -8,7 +8,7 @@ public class AcademicSupervisorStorage
     [
         new AcademicSupervisor
         {
-            StaffNumber = "STAFF001",
+            TutorNumber = "Tutor001",
             FirstName = "Alan",
             LastName = "Turing",
             EmailAddress = "alan.turing@university.ac.uk",
@@ -24,7 +24,7 @@ public class AcademicSupervisorStorage
         },
         new AcademicSupervisor
         {
-            StaffNumber = "STAFF002",
+            TutorNumber = "Tutor002",
             FirstName = "Grace",
             LastName = "Hopper",
             EmailAddress = "grace.hopper@university.ac.uk",
@@ -40,7 +40,7 @@ public class AcademicSupervisorStorage
         },
         new AcademicSupervisor
         {
-            StaffNumber = "STAFF003",
+            TutorNumber = "Tutor003",
             FirstName = "Ada",
             LastName = "Lovelace",
             EmailAddress = "ada.lovelace@external-partner.org",
@@ -54,7 +54,7 @@ public class AcademicSupervisorStorage
         },
         new AcademicSupervisor
         {
-            StaffNumber = "STAFF004",
+            TutorNumber = "Tutor004",
             FirstName = "John",
             LastName = "von Neumann",
             EmailAddress = "john.vonneumann@university.ac.uk",
@@ -68,21 +68,21 @@ public class AcademicSupervisorStorage
         }
     ];
 
-    private readonly List<SupervisoryAssignment> _supervisoryAssignments =
+    private readonly List<Tutor> _Tutors =
     [
-        new SupervisoryAssignment
+        new Tutor
         {
             StudentNumber = "S100001",
-            SupervisorStaffNumber = "STAFF001",
+            TutorId = "Tutor001",
             Role = SupervisoryRole.DirectorOfStudies,
             StartDate = new DateTime(2025, 10, 1),
             EndDate = null,
             ExceptionAuthorised = false
         },
-        new SupervisoryAssignment
+        new Tutor
         {
             StudentNumber = "S100001",
-            SupervisorStaffNumber = "STAFF002",
+            TutorId = "Tutor002",
             Role = SupervisoryRole.FirstSupervisor,
             StartDate = new DateTime(2025, 10, 1),
             EndDate = null,
@@ -95,16 +95,16 @@ public class AcademicSupervisorStorage
         return _academicSupervisors.AsReadOnly();
     }
 
-    public AcademicSupervisor? GetAcademicSupervisor(string staffNumber)
+    public AcademicSupervisor? GetAcademicSupervisor(string TutorNumber)
     {
         return _academicSupervisors.FirstOrDefault(
-            s => string.Equals(s.StaffNumber, staffNumber, StringComparison.OrdinalIgnoreCase));
+            s => string.Equals(s.TutorNumber, TutorNumber, StringComparison.OrdinalIgnoreCase));
     }
 
-    public bool StaffNumberExists(string staffNumber)
+    public bool TutorNumberExists(string TutorNumber)
     {
         return _academicSupervisors.Any(
-            s => string.Equals(s.StaffNumber, staffNumber, StringComparison.OrdinalIgnoreCase));
+            s => string.Equals(s.TutorNumber, TutorNumber, StringComparison.OrdinalIgnoreCase));
     }
 
     public void AddAcademicSupervisor(AcademicSupervisor supervisor)
@@ -115,7 +115,7 @@ public class AcademicSupervisorStorage
     public void UpdateAcademicSupervisor(AcademicSupervisor supervisor)
     {
         var index = _academicSupervisors.FindIndex(
-            s => string.Equals(s.StaffNumber, supervisor.StaffNumber, StringComparison.OrdinalIgnoreCase));
+            s => string.Equals(s.TutorNumber, supervisor.TutorNumber, StringComparison.OrdinalIgnoreCase));
 
         if (index >= 0)
         {
@@ -123,38 +123,38 @@ public class AcademicSupervisorStorage
         }
     }
 
-    public IReadOnlyList<SupervisoryAssignment> GetAssignmentsForStudent(string studentNumber)
+    public IReadOnlyList<Tutor> GetAssignmentsForStudent(string studentNumber)
     {
-        return _supervisoryAssignments
+        return _Tutors
             .Where(a => string.Equals(a.StudentNumber, studentNumber, StringComparison.OrdinalIgnoreCase))
             .ToList()
             .AsReadOnly();
     }
 
-    public IReadOnlyList<SupervisoryAssignment> GetAssignmentsForSupervisor(string staffNumber)
+    public IReadOnlyList<Tutor> GetAssignmentsForSupervisor(string TutorNumber)
     {
-        return _supervisoryAssignments
-            .Where(a => string.Equals(a.SupervisorStaffNumber, staffNumber, StringComparison.OrdinalIgnoreCase))
+        return _Tutors
+            .Where(a => string.Equals(a.TutorId, TutorNumber, StringComparison.OrdinalIgnoreCase))
             .ToList()
             .AsReadOnly();
     }
 
-    public void AddSupervisoryAssignment(SupervisoryAssignment assignment)
+    public void AddTutor(Tutor assignment)
     {
-        _supervisoryAssignments.Add(assignment);
+        _Tutors.Add(assignment);
     }
 
-    public void UpdateSupervisoryAssignment(SupervisoryAssignment assignment)
+    public void UpdateTutor(Tutor assignment)
     {
-        var index = _supervisoryAssignments.FindIndex(
+        var index = _Tutors.FindIndex(
             a => string.Equals(a.StudentNumber, assignment.StudentNumber, StringComparison.OrdinalIgnoreCase) &&
-                 string.Equals(a.SupervisorStaffNumber, assignment.SupervisorStaffNumber, StringComparison.OrdinalIgnoreCase) &&
+                 string.Equals(a.TutorId, assignment.TutorId, StringComparison.OrdinalIgnoreCase) &&
                  a.Role == assignment.Role &&
                  a.StartDate == assignment.StartDate);
 
         if (index >= 0)
         {
-            _supervisoryAssignments[index] = assignment;
+            _Tutors[index] = assignment;
         }
     }
 }
