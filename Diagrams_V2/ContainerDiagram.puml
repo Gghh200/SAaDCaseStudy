@@ -23,10 +23,10 @@ package System <<ASP.NET 10>> as "System [ASP.NET 10]" {
                 Handles class notification
             ]
 
-            rectangle StaffModule [
-                <b> Staff Module
+            rectangle TutorModule [
+                <b> Tutor Module
                 ---
-                Handles staff editing student attendance
+                Handles Tutor editing student attendance
                 Handles viewing current and pervious student attendance and metrics
             ]
 
@@ -47,7 +47,7 @@ package System <<ASP.NET 10>> as "System [ASP.NET 10]" {
     }
 
     StudentsModule <..> AttendanceManagementModule :Sends and receives attendance data
-    StaffModule <..> AttendanceManagementModule :Sends and receives attendance data
+    TutorModule <..> AttendanceManagementModule :Sends and receives attendance data
     AttendanceManagementModule <..> DataAccessLayer :Requests/Receives data
     
     Database Database <<PostgreSQL>> [
@@ -63,13 +63,13 @@ package System <<ASP.NET 10>> as "System [ASP.NET 10]" {
     ---
     Student enrolment, 
     Timetabling, 
-    Academic staff allocation
+    Academic Tutor allocation
 ]
 
 ExternalSystems <. AttendanceMonitoringSystem :Retrieve data
 DataAccessLayer <..> Database :Reads/Writes data
 
-Tutor ..> StaffModule :Update and view student attendance
+Tutor ..> TutorModule :Update and view student attendance
 Student ..> StudentsModule :Log attendance
 
 @enduml

@@ -58,7 +58,7 @@ else
                     <tr>
                         <th>Role</th>
                         <th>Supervisor</th>
-                        <th>Staff Number</th>
+                        <th>Tutor Number</th>
                         <th>Employment</th>
                         <th>Start Date</th>
                         <th>End Date</th>
@@ -74,7 +74,7 @@ else
                             <td>
                                 @if (item.Supervisor is not null)
                                 {
-                                    <a asp-action="Details" asp-route-staffNumber="@item.Supervisor.StaffNumber">
+                                    <a asp-action="Details" asp-route-TutorNumber="@item.Supervisor.TutorNumber">
                                         @item.Supervisor.FullName
                                     </a>
                                 }
@@ -83,7 +83,11 @@ else
                                     <span class="text-muted">Unknown</span>
                                 }
                             </td>
+<<<<<<< HEAD:AttendanceMonitoringSystem/AttendanceMonitoringSystem.Web/Views/AcademicSupervisors/SupervisoryTeam.cshtml
                             <td>@item.Assignment.StaffNumber</td>
+=======
+                            <td>@item.Assignment.TutorId</td>
+>>>>>>> bb8b50babef8a95ac0fc58480da4e14d09d1b5f8:PgrStudentManagement-Week4-Solution-main/PgrStudentManagement.Web/Views/AcademicSupervisors/SupervisoryTeam.cshtml
                             <td>
                                 @if (item.Supervisor is not null)
                                 {

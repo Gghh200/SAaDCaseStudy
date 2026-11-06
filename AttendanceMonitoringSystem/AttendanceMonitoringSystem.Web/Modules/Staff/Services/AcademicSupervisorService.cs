@@ -23,13 +23,19 @@ public class StaffService
             .GetStaffs()
             .OrderBy(s => s.LastName)
             .ThenBy(s => s.FirstName)
-            .ThenBy(s => s.StaffNumber)
+            .ThenBy(s => s.TutorNumber)
             .ToList();
     }
 
+<<<<<<<< HEAD:AttendanceMonitoringSystem/AttendanceMonitoringSystem.Web/Modules/Staff/Services/AcademicSupervisorService.cs
     public Staff? GetSupervisor(string staffNumber)
     {
         return _supervisorStorage.GetStaff(staffNumber);
+========
+    public AcademicSupervisor? GetSupervisor(string TutorNumber)
+    {
+        return _supervisorStorage.GetAcademicSupervisor(TutorNumber);
+>>>>>>>> bb8b50babef8a95ac0fc58480da4e14d09d1b5f8:PgrStudentManagement-Week4-Solution-main/PgrStudentManagement.Web/Modules/Staff/Services/AcademicSupervisorService.cs
     }
 
     public StudentSummary? GetStudentSummary(string studentNumber)
@@ -39,14 +45,14 @@ public class StaffService
 
     public (bool Succeeded, string? ErrorMessage, Staff? Supervisor) CreateSupervisor(Staff supervisor)
     {
-        if (string.IsNullOrWhiteSpace(supervisor.StaffNumber))
+        if (string.IsNullOrWhiteSpace(supervisor.TutorNumber))
         {
-            return (false, "Staff number is required", null);
+            return (false, "Tutor number is required", null);
         }
 
-        if (_supervisorStorage.StaffNumberExists(supervisor.StaffNumber))
+        if (_supervisorStorage.TutorNumberExists(supervisor.TutorNumber))
         {
-            return (false, "An Academic Supervisor with this staff number already exists", null);
+            return (false, "An Academic Supervisor with this Tutor number already exists", null);
         }
 
         // Set default role eligibility based on employment type and training if none specified
@@ -67,7 +73,11 @@ public class StaffService
         return (true, null, supervisor);
     }
 
+<<<<<<<< HEAD:AttendanceMonitoringSystem/AttendanceMonitoringSystem.Web/Modules/Staff/Services/AcademicSupervisorService.cs
     public IReadOnlyList<StaffAssignment> GetAssignmentsForStudent(string studentNumber)
+========
+    public IReadOnlyList<Tutor> GetAssignmentsForStudent(string studentNumber)
+>>>>>>>> bb8b50babef8a95ac0fc58480da4e14d09d1b5f8:PgrStudentManagement-Week4-Solution-main/PgrStudentManagement.Web/Modules/Staff/Services/AcademicSupervisorService.cs
     {
         return _supervisorStorage.GetAssignmentsForStudent(studentNumber)
             .OrderByDescending(a => a.Current)
@@ -78,7 +88,7 @@ public class StaffService
 
     public (AssignmentOutcome Outcome, string? ErrorMessage) AssignSupervisor(
         string studentNumber,
-        string staffNumber,
+        string TutorNumber,
         SupervisoryRole role,
         DateTime startDate,
         bool exceptionAuthorised)
@@ -89,7 +99,11 @@ public class StaffService
             return (AssignmentOutcome.StudentNotFound, "Student not found");
         }
 
+<<<<<<<< HEAD:AttendanceMonitoringSystem/AttendanceMonitoringSystem.Web/Modules/Staff/Services/AcademicSupervisorService.cs
         var supervisor = _supervisorStorage.GetStaff(staffNumber);
+========
+        var supervisor = _supervisorStorage.GetAcademicSupervisor(TutorNumber);
+>>>>>>>> bb8b50babef8a95ac0fc58480da4e14d09d1b5f8:PgrStudentManagement-Week4-Solution-main/PgrStudentManagement.Web/Modules/Staff/Services/AcademicSupervisorService.cs
         if (supervisor is null)
         {
             return (AssignmentOutcome.SupervisorNotFound, "Academic Supervisor not found");
@@ -117,7 +131,11 @@ public class StaffService
 
         // BR15: Duplicate active assignment check
         if (currentAssignments.Any(a =>
+<<<<<<<< HEAD:AttendanceMonitoringSystem/AttendanceMonitoringSystem.Web/Modules/Staff/Services/AcademicSupervisorService.cs
             string.Equals(a.StaffNumber, staffNumber, StringComparison.OrdinalIgnoreCase) &&
+========
+            string.Equals(a.TutorId, TutorNumber, StringComparison.OrdinalIgnoreCase) &&
+>>>>>>>> bb8b50babef8a95ac0fc58480da4e14d09d1b5f8:PgrStudentManagement-Week4-Solution-main/PgrStudentManagement.Web/Modules/Staff/Services/AcademicSupervisorService.cs
             a.Role == role))
         {
             return (AssignmentOutcome.DuplicateAssignment,
@@ -139,17 +157,28 @@ public class StaffService
                 "A fourth supervisor requires an authorised exception.");
         }
 
+<<<<<<<< HEAD:AttendanceMonitoringSystem/AttendanceMonitoringSystem.Web/Modules/Staff/Services/AcademicSupervisorService.cs
         var assignment = new StaffAssignment
         {
             StudentNumber = studentNumber,
             StaffNumber = staffNumber,
+========
+        var assignment = new Tutor
+        {
+            StudentNumber = studentNumber,
+            TutorId = TutorNumber,
+>>>>>>>> bb8b50babef8a95ac0fc58480da4e14d09d1b5f8:PgrStudentManagement-Week4-Solution-main/PgrStudentManagement.Web/Modules/Staff/Services/AcademicSupervisorService.cs
             Role = role,
             StartDate = startDate,
             EndDate = null,
             ExceptionAuthorised = exceptionAuthorised
         };
 
+<<<<<<<< HEAD:AttendanceMonitoringSystem/AttendanceMonitoringSystem.Web/Modules/Staff/Services/AcademicSupervisorService.cs
         _supervisorStorage.AddStaffAssignment(assignment);
+========
+        _supervisorStorage.AddTutor(assignment);
+>>>>>>>> bb8b50babef8a95ac0fc58480da4e14d09d1b5f8:PgrStudentManagement-Week4-Solution-main/PgrStudentManagement.Web/Modules/Staff/Services/AcademicSupervisorService.cs
 
         return (AssignmentOutcome.Created, null);
     }
@@ -170,7 +199,11 @@ public class StaffService
         }
         else
         {
+<<<<<<<< HEAD:AttendanceMonitoringSystem/AttendanceMonitoringSystem.Web/Modules/Staff/Services/AcademicSupervisorService.cs
             var dosSupervisor = _supervisorStorage.GetStaff(dosAssignment.StaffNumber);
+========
+            var dosSupervisor = _supervisorStorage.GetAcademicSupervisor(dosAssignment.TutorId);
+>>>>>>>> bb8b50babef8a95ac0fc58480da4e14d09d1b5f8:PgrStudentManagement-Week4-Solution-main/PgrStudentManagement.Web/Modules/Staff/Services/AcademicSupervisorService.cs
             if (dosSupervisor?.EmploymentType != SupervisorEmploymentType.InstitutionEmployed)
             {
                 issues.Add("Director of Studies must be institution-employed.");
@@ -184,7 +217,11 @@ public class StaffService
         }
         else
         {
+<<<<<<<< HEAD:AttendanceMonitoringSystem/AttendanceMonitoringSystem.Web/Modules/Staff/Services/AcademicSupervisorService.cs
             var firstSupervisor = _supervisorStorage.GetStaff(firstSupervisorAssignment.StaffNumber);
+========
+            var firstSupervisor = _supervisorStorage.GetAcademicSupervisor(firstSupervisorAssignment.TutorId);
+>>>>>>>> bb8b50babef8a95ac0fc58480da4e14d09d1b5f8:PgrStudentManagement-Week4-Solution-main/PgrStudentManagement.Web/Modules/Staff/Services/AcademicSupervisorService.cs
             if (firstSupervisor?.EmploymentType != SupervisorEmploymentType.InstitutionEmployed)
             {
                 issues.Add("First Supervisor must be institution-employed.");

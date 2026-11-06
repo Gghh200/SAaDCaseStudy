@@ -19,9 +19,9 @@ public class StaffsController : Controller
         return View(supervisors);
     }
 
-    public IActionResult Details(string staffNumber)
+    public IActionResult Details(string TutorNumber)
     {
-        var supervisor = _supervisorService.GetSupervisor(staffNumber);
+        var supervisor = _supervisorService.GetSupervisor(TutorNumber);
         if (supervisor is null)
         {
             return View("SupervisorNotFound");
@@ -66,7 +66,11 @@ public class StaffsController : Controller
         if (!result.Succeeded)
         {
             ModelState.AddModelError(
+<<<<<<<< HEAD:AttendanceMonitoringSystem/AttendanceMonitoringSystem.Web/Modules/Staff/Controllers/AcademicSupervisorsController.cs
                 nameof(Staff.StaffNumber),
+========
+                nameof(AcademicSupervisor.TutorNumber),
+>>>>>>>> bb8b50babef8a95ac0fc58480da4e14d09d1b5f8:PgrStudentManagement-Week4-Solution-main/PgrStudentManagement.Web/Modules/Staff/Controllers/StaffController.cs
                 result.ErrorMessage!);
 
             return View(supervisor);
@@ -74,7 +78,7 @@ public class StaffsController : Controller
 
         return RedirectToAction(
             nameof(Details),
-            new { staffNumber = supervisor.StaffNumber });
+            new { TutorNumber = supervisor.TutorNumber });
     }
 
     public IActionResult SupervisoryTeam(string studentNumber)
@@ -91,7 +95,11 @@ public class StaffsController : Controller
         var items = assignments.Select(a => new SupervisoryTeamItemViewModel
         {
             Assignment = a,
+<<<<<<<< HEAD:AttendanceMonitoringSystem/AttendanceMonitoringSystem.Web/Modules/Staff/Controllers/AcademicSupervisorsController.cs
             Supervisor = _supervisorService.GetSupervisor(a.StaffNumber)
+========
+            Supervisor = _supervisorService.GetSupervisor(a.TutorId)
+>>>>>>>> bb8b50babef8a95ac0fc58480da4e14d09d1b5f8:PgrStudentManagement-Week4-Solution-main/PgrStudentManagement.Web/Modules/Staff/Controllers/StaffController.cs
         }).ToList();
 
         var viewModel = new SupervisoryTeamViewModel
@@ -135,7 +143,7 @@ public class StaffsController : Controller
 
         var (outcome, errorMessage) = _supervisorService.AssignSupervisor(
             model.StudentNumber,
-            model.StaffNumber,
+            model.TutorNumber,
             model.Role,
             model.StartDate,
             model.ExceptionAuthorised);
