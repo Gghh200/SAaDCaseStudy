@@ -20,20 +20,6 @@ public class StudentStorage
         }
     ];
 
-    private readonly List<StudentAssignment> _StudentAssignment =
-    [
-        new StudentAssignment
-        {
-            SessionId = "S100001",
-            StudentNumber = "S100001",
-        },
-        new StudentAssignment
-        {
-            SessionId = "S100001",
-            StudentNumber = "S100002",
-        }
-    ];
-
     public IReadOnlyList<Student> GetStudents()
     {
         return _students.AsReadOnly();
@@ -49,13 +35,5 @@ public class StudentStorage
     {
         return _students.Any(
             student => student.StudentNumber == studentNumber);
-    }
-
-    public IReadOnlyList<StudentAssignment> GetAssignmentsForStudent(string studentNumber)
-    {
-        return _StudentAssignment
-            .Where(a => string.Equals(a.StudentNumber, studentNumber, StringComparison.OrdinalIgnoreCase))
-            .ToList()
-            .AsReadOnly();
     }
 }

@@ -1,4 +1,4 @@
-@model IReadOnlyList<PgrStudentManagement.Web.Modules.Staffs.Models.Staff>
+@model IReadOnlyList<PgrStudentManagement.Web.Modules.Staff.Models.Staff>
 
 @{
     ViewData["Title"] = "Academic Supervisors";
@@ -38,7 +38,7 @@ else
                         <td>@supervisor.FullName</td>
                         <td>@supervisor.EmailAddress</td>
                         <td>
-                            <span class="badge @(supervisor.EmploymentType == PgrStudentManagement.Web.Modules.Staffs.Models.SupervisorEmploymentType.InstitutionEmployed ? "bg-success" : "bg-secondary")">
+                            <span class="badge @(supervisor.EmploymentType == PgrStudentManagement.Web.Modules.Staff.Models.SupervisorEmploymentType.InstitutionEmployed ? "bg-success" : "bg-secondary")">
                                 @supervisor.EmploymentType
                             </span>
                         </td>

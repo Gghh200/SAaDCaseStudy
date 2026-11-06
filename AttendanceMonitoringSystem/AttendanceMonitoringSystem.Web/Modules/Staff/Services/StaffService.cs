@@ -1,8 +1,8 @@
-using PgrStudentManagement.Web.Modules.Staffs.Data;
-using PgrStudentManagement.Web.Modules.Staffs.Models;
+using PgrStudentManagement.Web.Modules.Staff.Data;
+using PgrStudentManagement.Web.Modules.Staff.Models;
 using PgrStudentManagement.Web.Modules.Students.Contracts;
 
-namespace PgrStudentManagement.Web.Modules.Staffs.Services;
+namespace PgrStudentManagement.Web.Modules.Staff.Services;
 
 public class StaffService
 {
@@ -17,7 +17,7 @@ public class StaffService
         _studentLookup = studentLookup;
     }
 
-    public IReadOnlyList<Staff> GetStaffMultiple()
+    public IReadOnlyList<TeachingStaff> GetStaffMultiple()
     {
         return _staffStorage
             .GetStaffMultiple()
@@ -26,13 +26,21 @@ public class StaffService
             .ToList();
     }
 
-    public Staff? GetStaff(string staffNumber)
+    public TeachingStaff? GetStaff(string staffNumber)
     {
         return _staffStorage.GetStaff(staffNumber);
     }
 
-    public StudentSummary? GetStudentSummary(string studentNumber)
+    public StudentSummary? GetStaffSummary(string staffNumber)
     {
-        return _studentLookup.GetStudentSummary(studentNumber);
+        var student = _staffStorage.GetStaff(staffNumber);
+        if (student is null)
+        {
+            return null;
+        }
+
+        return new StudentSummary(
+            student.StaffNumber,
+            student.FullName);
     }
 }

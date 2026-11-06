@@ -6,5 +6,9 @@ public class StudentAssignment
 
     public string StudentNumber { get; set; } = string.Empty;
 
-    public bool Attended {get; set; }
+    public bool Attended { get; set; }
+
+    public string? UpdatedBy { get; set; }
+
+    public DateTime? UpdatedOn { get; set; }
 }

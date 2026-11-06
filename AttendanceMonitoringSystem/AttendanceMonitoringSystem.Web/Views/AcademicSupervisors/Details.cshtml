@@ -1,4 +1,4 @@
-@model PgrStudentManagement.Web.Modules.Staffs.Models.Staff
+@model PgrStudentManagement.Web.Modules.Staff.Models.Staff
 
 @{
     ViewData["Title"] = $"Supervisor - {Model.FullName}";
@@ -22,7 +22,7 @@
 
             <dt class="col-sm-3">Employment Type</dt>
             <dd class="col-sm-9">
-                <span class="badge @(Model.EmploymentType == PgrStudentManagement.Web.Modules.Staffs.Models.SupervisorEmploymentType.InstitutionEmployed ? "bg-success" : "bg-secondary")">
+                <span class="badge @(Model.EmploymentType == PgrStudentManagement.Web.Modules.Staff.Models.SupervisorEmploymentType.InstitutionEmployed ? "bg-success" : "bg-secondary")">
                     @Model.EmploymentType
                 </span>
             </dd>

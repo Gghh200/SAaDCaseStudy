@@ -1,30 +1,30 @@
-using PgrStudentManagement.Web.Modules.Staffs.Models;
+using PgrStudentManagement.Web.Modules.Staff.Models;
 
-namespace PgrStudentManagement.Web.Modules.Staffs.Data;
+namespace PgrStudentManagement.Web.Modules.Staff.Data;
 
 public class StaffStorage
 {
-    private readonly List<Staff> _Staffs =
+    private readonly List<TeachingStaff> _Staff =
     [
-        new Staff
+        new TeachingStaff
         {
             StaffNumber = "STAFF001",
             FirstName = "Alan",
             LastName = "Turing",
         },
-        new Staff
+        new TeachingStaff
         {
             StaffNumber = "STAFF002",
             FirstName = "Grace",
             LastName = "Hopper",
         },
-        new Staff
+        new TeachingStaff
         {
             StaffNumber = "STAFF003",
             FirstName = "Ada",
             LastName = "Lovelace",
         },
-        new Staff
+        new TeachingStaff
         {
             StaffNumber = "STAFF004",
             FirstName = "John",
@@ -32,20 +32,20 @@ public class StaffStorage
         }
     ];
 
-    public IReadOnlyList<Staff> GetStaffMultiple()
+    public IReadOnlyList<TeachingStaff> GetStaffMultiple()
     {
-        return _Staffs.AsReadOnly();
+        return _Staff.AsReadOnly();
     }
 
-    public Staff? GetStaff(string staffNumber)
+    public TeachingStaff? GetStaff(string staffNumber)
     {
-        return _Staffs.FirstOrDefault(
+        return _Staff.FirstOrDefault(
             s => string.Equals(s.StaffNumber, staffNumber, StringComparison.OrdinalIgnoreCase));
     }
 
     public bool StaffNumberExists(string staffNumber)
     {
-        return _Staffs.Any(
+        return _Staff.Any(
             s => string.Equals(s.StaffNumber, staffNumber, StringComparison.OrdinalIgnoreCase));
     }
 }

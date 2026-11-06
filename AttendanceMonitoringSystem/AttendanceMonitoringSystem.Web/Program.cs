@@ -1,8 +1,8 @@
 using PgrStudentManagement.Web.Modules.Students.Contracts;
 using PgrStudentManagement.Web.Modules.Students.Data;
 using PgrStudentManagement.Web.Modules.Students.Services;
-using PgrStudentManagement.Web.Modules.Staffs.Data;
-using PgrStudentManagement.Web.Modules.Staffs.Services;
+using PgrStudentManagement.Web.Modules.Staff.Data;
+using PgrStudentManagement.Web.Modules.Staff.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 

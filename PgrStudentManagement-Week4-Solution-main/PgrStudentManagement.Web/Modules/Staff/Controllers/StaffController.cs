@@ -1,8 +1,8 @@
 using Microsoft.AspNetCore.Mvc;
-using PgrStudentManagement.Web.Modules.Staffs.Models;
-using PgrStudentManagement.Web.Modules.Staffs.Services;
+using PgrStudentManagement.Web.Modules.Staff.Models;
+using PgrStudentManagement.Web.Modules.Staff.Services;
 
-namespace PgrStudentManagement.Web.Modules.Staffs.Controllers;
+namespace PgrStudentManagement.Web.Modules.Staff.Controllers;
 
 public class StaffsController : Controller
 {

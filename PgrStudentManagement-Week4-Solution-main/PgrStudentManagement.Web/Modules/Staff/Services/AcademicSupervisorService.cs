@@ -1,8 +1,8 @@
-using PgrStudentManagement.Web.Modules.Staffs.Data;
-using PgrStudentManagement.Web.Modules.Staffs.Models;
+using PgrStudentManagement.Web.Modules.Staff.Data;
+using PgrStudentManagement.Web.Modules.Staff.Models;
 using PgrStudentManagement.Web.Modules.Students.Contracts;
 
-namespace PgrStudentManagement.Web.Modules.Staffs.Services;
+namespace PgrStudentManagement.Web.Modules.Staff.Services;
 
 public class StaffService
 {

@@ -1,6 +1,6 @@
-namespace PgrStudentManagement.Web.Modules.Staffs.Models;
+namespace PgrStudentManagement.Web.Modules.Staff.Models;
 
-public class Staff
+public class TeachingStaff
 {
     public string StaffNumber { get; set; } = string.Empty;
 

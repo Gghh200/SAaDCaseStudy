@@ -1,4 +1,4 @@
-@model PgrStudentManagement.Web.Modules.Staffs.Models.AssignSupervisorViewModel
+@model PgrStudentManagement.Web.Modules.Staff.Models.AssignSupervisorViewModel
 
 @{
     ViewData["Title"] = $"Assign Supervisor - {Model.Student?.DisplayName ?? Model.StudentNumber}";
@@ -35,7 +35,7 @@
             <div class="row g-3 mb-3">
                 <div class="col-md-6">
                     <label asp-for="Role" class="form-label">Supervisory Role <span class="text-danger">*</span></label>
-                    <select asp-for="Role" class="form-select" asp-items="Html.GetEnumSelectList<PgrStudentManagement.Web.Modules.Staffs.Models.SupervisoryRole>()"></select>
+                    <select asp-for="Role" class="form-select" asp-items="Html.GetEnumSelectList<PgrStudentManagement.Web.Modules.Staff.Models.SupervisoryRole>()"></select>
                     <span asp-validation-for="Role" class="text-danger"></span>
                 </div>
                 <div class="col-md-6">

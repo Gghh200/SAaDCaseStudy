@@ -1,4 +1,4 @@
-@model PgrStudentManagement.Web.Modules.Staffs.Models.SupervisoryTeamViewModel
+@model PgrStudentManagement.Web.Modules.Staff.Models.SupervisoryTeamViewModel
 
 @{
     ViewData["Title"] = $"Supervisory Team - {Model.Student.DisplayName}";
@@ -91,7 +91,7 @@ else
                             <td>
                                 @if (item.Supervisor is not null)
                                 {
-                                    <span class="badge @(item.Supervisor.EmploymentType == PgrStudentManagement.Web.Modules.Staffs.Models.SupervisorEmploymentType.InstitutionEmployed ? "bg-success" : "bg-secondary")">
+                                    <span class="badge @(item.Supervisor.EmploymentType == PgrStudentManagement.Web.Modules.Staff.Models.SupervisorEmploymentType.InstitutionEmployed ? "bg-success" : "bg-secondary")">
                                         @item.Supervisor.EmploymentType
                                     </span>
                                 }
