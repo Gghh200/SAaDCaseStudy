@@ -83,7 +83,7 @@ public class SessionsStorage
             .AsReadOnly();
     }
 
-    public void MarkStudentAttendanceStudent(string studentNumber, string code)
+    public void StudentAttendanceStudent(string studentNumber, string code)
     {
         int studentAssignmentIndex = _studentAssignments.FindIndex(assignment => assignment.StudentNumber == studentNumber && assignment.Code == code);
             if(studentAssignmentIndex != -1){
@@ -93,7 +93,7 @@ public class SessionsStorage
             }
     }
 
-    public void MarkStudentAttendanceStaff(string studentNumber, string sessionId, string staffNumber, bool attendance)
+    public void StudentAttendanceStaff(string studentNumber, string sessionId, string staffNumber, bool attendance)
     {
         int staffAssignmentIndex = _staffAssignments.FindIndex(assignment => assignment.SessionId == sessionId && assignment.StaffNumber == staffNumber);
         if(staffAssignmentIndex != -1){

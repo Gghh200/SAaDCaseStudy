@@ -1,4 +1,4 @@
 namespace PgrStudentManagement.Web.Modules.Attendance.Contracts;
 
-public record MarkStudentAttendance(
+public record StudentAttendance(
     bool? results);

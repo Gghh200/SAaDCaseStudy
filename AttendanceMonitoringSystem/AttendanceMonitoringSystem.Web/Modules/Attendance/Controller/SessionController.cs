@@ -30,7 +30,7 @@ public class SessionController : Controller
     }
 
     [HttpPost]
-    public IActionResult MarkStudentAttendance(string studentNumber, string code)
+    public IActionResult StudentAttendance(string studentNumber, string code)
     {
         var studentsSessions = _sessionService.LogStudentAttendanceStudent(studentNumber, code);
 
@@ -38,7 +38,7 @@ public class SessionController : Controller
     }
 
     [HttpPost]
-    public IActionResult MarkStudentAttendanceStaff(string studentNumber, string sessionId, string staffNumber, bool mark)
+    public IActionResult StudentAttendanceStaff(string studentNumber, string sessionId, string staffNumber, bool mark)
     {
         var studentsSessions = _sessionService.LogStudentAttendanceStaff(studentNumber, sessionId, staffNumber, mark);
 

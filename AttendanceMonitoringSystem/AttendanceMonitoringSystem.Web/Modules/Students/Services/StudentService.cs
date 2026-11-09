@@ -5,15 +5,15 @@ using PgrStudentManagement.Web.Modules.Attendance.Contracts;
 
 namespace PgrStudentManagement.Web.Modules.Students.Services;
 
-public class StudentService : IStudentLookup 
+public class StudentService 
 {
     private readonly StudentStorage _studentStorage;
-    private readonly IMarkStudentAttendance _markStudentAttendance;
+    private readonly IStudentAttendance _studentAttendance;
 
-    public StudentService(StudentStorage studentStorage, IMarkStudentAttendance markStudentAttendance)
+    public StudentService(StudentStorage studentStorage, IStudentAttendance studentAttendance)
     {
         _studentStorage = studentStorage;
-        _markStudentAttendance = markStudentAttendance;
+        _studentAttendance = studentAttendance;
     }
 
     public IReadOnlyList<Student> GetStudents()
@@ -31,21 +31,8 @@ public class StudentService : IStudentLookup
         return _studentStorage.GetStudent(studentNumber);
     }
 
-    public StudentSummary? GetStudentSummary(string studentNumber)
+    public StudentAttendance? StudentAttendance(string studentNumber, string code)
     {
-        var student = _studentStorage.GetStudent(studentNumber);
-        if (student is null)
-        {
-            return null;
-        }
-
-        return new StudentSummary(
-            student.StudentNumber,
-            student.FullName);
-    }
-
-    public MarkStudentAttendance? MarkStudentAttendance(string studentNumber, string code)
-    {
-        return _markStudentAttendance.LogStudentAttendanceStudent(studentNumber, code);
+        return _studentAttendance.LogStudentAttendanceStudent(studentNumber, code);
     }
 }

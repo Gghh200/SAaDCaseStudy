@@ -16,8 +16,7 @@ builder.Services.AddControllersWithViews();
 // Students Module
 builder.Services.AddSingleton<StudentStorage>();
 builder.Services.AddScoped<StudentService>();
-builder.Services.AddScoped<IStudentLookup>(provider =>
-    provider.GetRequiredService<StudentService>());
+builder.Services.AddScoped<IStudentLookup, StudentLookup>();
 
 // Academic Supervisors Module
 builder.Services.AddSingleton<StaffStorage>();
@@ -28,7 +27,7 @@ builder.Services.AddScoped<IStaffLookup>(provider =>
 
 builder.Services.AddSingleton<SessionsStorage>();
 builder.Services.AddScoped<SessionService>();
-builder.Services.AddScoped<IMarkStudentAttendance>(provider =>
+builder.Services.AddScoped<IStudentAttendance>(provider =>
     provider.GetRequiredService<SessionService>());
 
 var app = builder.Build();

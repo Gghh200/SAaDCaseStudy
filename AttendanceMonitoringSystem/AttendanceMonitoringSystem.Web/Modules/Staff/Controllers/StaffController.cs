@@ -1,5 +1,4 @@
 using Microsoft.AspNetCore.Mvc;
-using PgrStudentManagement.Web.Modules.Staff.Models;
 using PgrStudentManagement.Web.Modules.Staff.Services;
 
 namespace PgrStudentManagement.Web.Modules.Staff.Controllers;

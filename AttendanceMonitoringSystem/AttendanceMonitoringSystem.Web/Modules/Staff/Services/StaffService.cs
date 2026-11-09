@@ -1,21 +1,17 @@
 using PgrStudentManagement.Web.Modules.Staff.Contracts;
 using PgrStudentManagement.Web.Modules.Staff.Data;
 using PgrStudentManagement.Web.Modules.Staff.Models;
-using PgrStudentManagement.Web.Modules.Students.Contracts;
 
 namespace PgrStudentManagement.Web.Modules.Staff.Services;
 
 public class StaffService : IStaffLookup
 {
     private readonly StaffStorage _staffStorage;
-    private readonly IStudentLookup _studentLookup;
 
     public StaffService(
-        StaffStorage staffStorage,
-        IStudentLookup studentLookup)
+        StaffStorage staffStorage)
     {
         _staffStorage = staffStorage;
-        _studentLookup = studentLookup;
     }
 
     public IReadOnlyList<TeachingStaff> GetStaffMultiple()

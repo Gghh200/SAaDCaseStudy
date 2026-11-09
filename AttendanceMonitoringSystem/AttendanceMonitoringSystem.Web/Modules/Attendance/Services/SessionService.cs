@@ -6,7 +6,7 @@ using PgrStudentManagement.Web.Modules.Students.Contracts;
 
 namespace PgrStudentManagement.Web.Modules.Attendance.Services;
 
-public class SessionService : IMarkStudentAttendance
+public class SessionService : IStudentAttendance
 {
     private readonly SessionsStorage _sessionStorage;
     private readonly IStudentLookup _studentLookup;
@@ -57,20 +57,20 @@ public class SessionService : IMarkStudentAttendance
             return null;
         }
 
-        _sessionStorage.MarkStudentAttendanceStaff(studentNumber, sessionId, staffNumber, attendance);
+        _sessionStorage.StudentAttendanceStaff(studentNumber, sessionId, staffNumber, attendance);
         return true;
     }
 
-    public MarkStudentAttendance? LogStudentAttendanceStudent(string studentNumber, string code)
+    public StudentAttendance? LogStudentAttendanceStudent(string studentNumber, string code)
     {
         StudentSummary? student = _studentLookup.GetStudentSummary(studentNumber);
 
         if(student == null )
         {
-            return new MarkStudentAttendance(null);
+            return new StudentAttendance(null);
         }
 
-        _sessionStorage.MarkStudentAttendanceStudent(studentNumber, code);
-        return new MarkStudentAttendance(true);
+        _sessionStorage.StudentAttendanceStudent(studentNumber, code);
+        return new StudentAttendance(true);
     }
 }
