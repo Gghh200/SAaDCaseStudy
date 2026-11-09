@@ -15,18 +15,19 @@ public class StudentController : Controller
 
     public IActionResult Index()
     {
-        // var students = _studentService.GetStudent("S100001");
+        var students = _studentService.GetStudent("S100001");
 
-        return View(new Student());
+        return View(students);
     }
 
-    // [HttpPost]
-    // public IActionResult StudentAttendance(string studentNumber, string code)
-    // {
-    //     _studentService.StudentAttendance(studentNumber, code);
+    [HttpPost]
+    public IActionResult StudentAttendance(string studentNumber, string code)
+    {
+        _studentService.StudentAttendance(studentNumber, code);
 
-    //     var students = _studentService.GetStudent(studentNumber);
+        var students = _studentService.GetStudent(studentNumber);
 
-    //     return View(students);
-    // }
+        return RedirectToAction(
+            nameof(Index));
+    }
 }
