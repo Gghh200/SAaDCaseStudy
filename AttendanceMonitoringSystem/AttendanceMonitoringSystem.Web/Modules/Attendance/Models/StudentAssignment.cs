@@ -11,4 +11,6 @@ public class StudentAssignment
     public string? UpdatedBy { get; set; }
 
     public DateTime? UpdatedOn { get; set; }
+
+    public string Code { get; set; } = string.Empty;
 }

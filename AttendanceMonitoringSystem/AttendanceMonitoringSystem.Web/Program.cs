@@ -3,6 +3,10 @@ using PgrStudentManagement.Web.Modules.Students.Data;
 using PgrStudentManagement.Web.Modules.Students.Services;
 using PgrStudentManagement.Web.Modules.Staff.Data;
 using PgrStudentManagement.Web.Modules.Staff.Services;
+using PgrStudentManagement.Web.Modules.Staff.Contracts;
+using PgrStudentManagement.Web.Modules.Attendance.Data;
+using PgrStudentManagement.Web.Modules.Attendance.Contracts;
+using PgrStudentManagement.Web.Modules.Attendance.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -18,6 +22,14 @@ builder.Services.AddScoped<IStudentLookup>(provider =>
 // Academic Supervisors Module
 builder.Services.AddSingleton<StaffStorage>();
 builder.Services.AddScoped<StaffService>();
+builder.Services.AddScoped<IStaffLookup>(provider =>
+    provider.GetRequiredService<StaffService>());
+
+
+builder.Services.AddSingleton<SessionsStorage>();
+builder.Services.AddScoped<SessionService>();
+builder.Services.AddScoped<IMarkStudentAttendance>(provider =>
+    provider.GetRequiredService<SessionService>());
 
 var app = builder.Build();
 

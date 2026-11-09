@@ -1,10 +1,11 @@
+using PgrStudentManagement.Web.Modules.Staff.Contracts;
 using PgrStudentManagement.Web.Modules.Staff.Data;
 using PgrStudentManagement.Web.Modules.Staff.Models;
 using PgrStudentManagement.Web.Modules.Students.Contracts;
 
 namespace PgrStudentManagement.Web.Modules.Staff.Services;
 
-public class StaffService
+public class StaffService : IStaffLookup
 {
     private readonly StaffStorage _staffStorage;
     private readonly IStudentLookup _studentLookup;
@@ -31,7 +32,7 @@ public class StaffService
         return _staffStorage.GetStaff(staffNumber);
     }
 
-    public StudentSummary? GetStaffSummary(string staffNumber)
+    public StaffSummary? GetStaffSummary(string staffNumber)
     {
         var student = _staffStorage.GetStaff(staffNumber);
         if (student is null)
@@ -39,7 +40,7 @@ public class StaffService
             return null;
         }
 
-        return new StudentSummary(
+        return new StaffSummary(
             student.StaffNumber,
             student.FullName);
     }

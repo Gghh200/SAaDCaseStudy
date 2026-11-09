@@ -24,13 +24,15 @@ public class SessionsStorage
         {
             SessionId = "S100001",
             StudentNumber = "S100001",
-            Attended = false
+            Attended = false,
+            Code = "123456"
         },
         new StudentAssignment
         {
             SessionId = "S100001",
             StudentNumber = "S100002",
-            Attended = false
+            Attended = false,
+            Code = "123456"
         }
     ];
 
@@ -65,10 +67,10 @@ public class SessionsStorage
             student => student.SessionId == sessionId);
     }
 
-    public IReadOnlyList<StudentAssignment> GetAssignmentsForStudent(string studentNumber)
+    public IReadOnlyList<StudentAssignment> GetStudentsForSession(string sessionId)
     {
         return _studentAssignments
-            .Where(a => string.Equals(a.StudentNumber, studentNumber, StringComparison.OrdinalIgnoreCase))
+            .Where(a => string.Equals(a.SessionId, sessionId, StringComparison.OrdinalIgnoreCase))
             .ToList()
             .AsReadOnly();
     }
@@ -81,9 +83,9 @@ public class SessionsStorage
             .AsReadOnly();
     }
 
-    public void MarkStudentAttendanceStudent(string studentNumber, string sessionId)
+    public void MarkStudentAttendanceStudent(string studentNumber, string code)
     {
-        int studentAssignmentIndex = _studentAssignments.FindIndex(assignment => assignment.SessionId == sessionId && assignment.StudentNumber == studentNumber);
+        int studentAssignmentIndex = _studentAssignments.FindIndex(assignment => assignment.StudentNumber == studentNumber && assignment.Code == code);
             if(studentAssignmentIndex != -1){
                 _studentAssignments[studentAssignmentIndex].Attended = true;
                 _studentAssignments[studentAssignmentIndex].UpdatedBy = studentNumber;

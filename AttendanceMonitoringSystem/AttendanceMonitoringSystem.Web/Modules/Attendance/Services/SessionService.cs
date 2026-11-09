@@ -1,12 +1,12 @@
+using PgrStudentManagement.Web.Modules.Attendance.Contracts;
 using PgrStudentManagement.Web.Modules.Attendance.Data;
 using PgrStudentManagement.Web.Modules.Attendance.Models;
 using PgrStudentManagement.Web.Modules.Staff.Contracts;
 using PgrStudentManagement.Web.Modules.Students.Contracts;
-using PgrStudentManagement.Web.Modules.Students.Models;
 
-namespace PgrStudentManagement.Web.Modules.Staff.Services;
+namespace PgrStudentManagement.Web.Modules.Attendance.Services;
 
-public class SessionService
+public class SessionService : IMarkStudentAttendance
 {
     private readonly SessionsStorage _sessionStorage;
     private readonly IStudentLookup _studentLookup;
@@ -34,16 +34,16 @@ public class SessionService
         return _sessionStorage.GetAssignmentsForStaff(staffNumber).ToList();
     }
 
-    public IReadOnlyList<StudentAssignment>? GetStudentAssignments(string studentNumber)
+    public IReadOnlyList<StudentAssignment>? GetStudentsForSession(string sessionId)
     {
-        StudentSummary? student = _studentLookup.GetStudentSummary(studentNumber);
+        bool sessionExists = _sessionStorage.SessionIdExists(sessionId);
 
-        if(student == null)
+        if(!sessionExists)
         {
             return null;
         }
         
-        return _sessionStorage.GetAssignmentsForStudent(studentNumber).ToList();
+        return _sessionStorage.GetStudentsForSession(sessionId).ToList();
     }
 
     public bool? LogStudentAttendanceStaff(string studentNumber, string sessionId, string staffNumber, bool attendance)
@@ -61,17 +61,16 @@ public class SessionService
         return true;
     }
 
-    public bool? LogStudentAttendanceStudent(string studentNumber, string sessionId)
+    public MarkStudentAttendance? LogStudentAttendanceStudent(string studentNumber, string code)
     {
         StudentSummary? student = _studentLookup.GetStudentSummary(studentNumber);
-        bool sessionExists = _sessionStorage.SessionIdExists(sessionId);
 
-        if(student == null || !sessionExists )
+        if(student == null )
         {
-            return null;
+            return new MarkStudentAttendance(null);
         }
 
-        _sessionStorage.MarkStudentAttendanceStudent(studentNumber, sessionId);
-        return true;
+        _sessionStorage.MarkStudentAttendanceStudent(studentNumber, code);
+        return new MarkStudentAttendance(true);
     }
 }
