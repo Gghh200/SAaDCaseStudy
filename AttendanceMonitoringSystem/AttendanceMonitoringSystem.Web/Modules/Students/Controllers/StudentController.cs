@@ -13,9 +13,9 @@ public class StudentController : Controller
         _studentService = studentService;
     }
 
-    public IActionResult Index()
+    public IActionResult Index(string studentNumber)
     {
-        var students = _studentService.GetStudent("S100001");
+        var students = _studentService.GetStudent(studentNumber);
 
         return View(students);
     }
@@ -24,8 +24,6 @@ public class StudentController : Controller
     public IActionResult StudentAttendance(string studentNumber, string code)
     {
         _studentService.StudentAttendance(studentNumber, code);
-
-        var students = _studentService.GetStudent(studentNumber);
 
         return RedirectToAction(
             nameof(Index));

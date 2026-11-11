@@ -1,12 +1,13 @@
 using PgrStudentManagement.Web.Modules.Attendance.Contracts;
 using PgrStudentManagement.Web.Modules.Attendance.Data;
 using PgrStudentManagement.Web.Modules.Attendance.Models;
+using PgrStudentManagement.Web.Modules.Sessions.Models;
 using PgrStudentManagement.Web.Modules.Staff.Contracts;
 using PgrStudentManagement.Web.Modules.Students.Contracts;
 
 namespace PgrStudentManagement.Web.Modules.Attendance.Services;
 
-public class SessionService : IStudentAttendance
+public class SessionService
 {
     private readonly SessionsStorage _sessionStorage;
     private readonly IStudentLookup _studentLookup;
@@ -22,31 +23,31 @@ public class SessionService : IStudentAttendance
         _staffLookup = staffLookup;
     }
 
-    public IReadOnlyList<StaffAssignment>? GetStaffAssignments(string staffNumber)
+    public IReadOnlyList<StaffAssignment> GetStaffAssignments(string staffNumber)
     {
         StudentSummary? student = _studentLookup.GetStudentSummary(staffNumber);
 
         if(student == null)
         {
-            return null;
+            return [];
         }
 
         return _sessionStorage.GetAssignmentsForStaff(staffNumber).ToList();
     }
 
-    public IReadOnlyList<StudentAssignment>? GetStudentsForSession(string sessionId)
+    public IReadOnlyList<StudentAssignment> GetStudentsForSession(string sessionId)
     {
         bool sessionExists = _sessionStorage.SessionIdExists(sessionId);
 
         if(!sessionExists)
         {
-            return null;
+            return [];
         }
         
         return _sessionStorage.GetStudentsForSession(sessionId).ToList();
     }
 
-    public bool? LogStudentAttendanceStaff(string studentNumber, string sessionId, string staffNumber, bool attendance)
+    public bool? LogStudentAttendanceStaff(string studentNumber, string sessionId, string staffNumber, Attended attendance)
     {
         StaffSummary? staff = _staffLookup.GetStaffSummary(staffNumber);
         StudentSummary? student = _studentLookup.GetStudentSummary(studentNumber);
@@ -61,16 +62,13 @@ public class SessionService : IStudentAttendance
         return true;
     }
 
-    public StudentAttendance? LogStudentAttendanceStudent(string studentNumber, string code)
+    public void LogStudentAttendanceStudent(string studentNumber, string code)
     {
         StudentSummary? student = _studentLookup.GetStudentSummary(studentNumber);
 
-        if(student == null )
+        if(student != null )
         {
-            return new StudentAttendance(null);
+            _sessionStorage.StudentAttendanceStudent(studentNumber, code);
         }
-
-        _sessionStorage.StudentAttendanceStudent(studentNumber, code);
-        return new StudentAttendance(true);
     }
 }

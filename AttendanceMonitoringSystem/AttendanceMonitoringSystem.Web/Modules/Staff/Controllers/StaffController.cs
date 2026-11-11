@@ -1,31 +1,41 @@
 using Microsoft.AspNetCore.Mvc;
+using PgrStudentManagement.Web.Modules.Attendance.Models;
+using PgrStudentManagement.Web.Modules.Sessions.Models;
 using PgrStudentManagement.Web.Modules.Staff.Services;
 
 namespace PgrStudentManagement.Web.Modules.Staff.Controllers;
 
 public class StaffController : Controller
 {
-    private readonly StaffService _supervisorService;
+    private readonly StaffService _staffService;
 
     public StaffController(StaffService supervisorService)
     {
-        _supervisorService = supervisorService;
+        _staffService = supervisorService;
     }
 
-    public IActionResult Index()
+    public IActionResult Index(string staffNumber)
     {
-        var supervisors = _supervisorService.GetStaffMultiple();
-        return View(supervisors);
+        IReadOnlyList<StaffAssignment> staffAssignments = _staffService.GetAssignments(staffNumber);
+
+        return View(staffAssignments);
     }
 
-    public IActionResult Details(string TutorNumber)
+    [HttpGet]
+    public IActionResult Session(string sessionId)
     {
-        var supervisor = _supervisorService.GetStaff(TutorNumber);
-        if (supervisor is null)
-        {
-            return View("SupervisorNotFound");
-        }
+        IReadOnlyList<StudentAssignment> students = _staffService.GetStudentsForSession(sessionId);
 
-        return View(supervisor);
+        return View(students);
+    }
+
+    [HttpPost]
+    public IActionResult StudentAttendanceStaff(string studentNumber, string sessionId, string staffNumber, Attended attendance)
+    {
+        _staffService.StudentAttendanceStaff(studentNumber, sessionId, staffNumber, attendance);
+
+        return RedirectToAction(
+            nameof(Session),
+            new { sessionId });
     }
 }

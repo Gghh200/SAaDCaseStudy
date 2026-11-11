@@ -31,8 +31,8 @@ public class StudentService
         return _studentStorage.GetStudent(studentNumber);
     }
 
-    public StudentAttendance? StudentAttendance(string studentNumber, string code)
+    public void StudentAttendance(string studentNumber, string code)
     {
-        return _studentAttendance.LogStudentAttendanceStudent(studentNumber, code);
+        _studentAttendance.LogStudentAttendanceStudent(studentNumber, code);
     }
 }

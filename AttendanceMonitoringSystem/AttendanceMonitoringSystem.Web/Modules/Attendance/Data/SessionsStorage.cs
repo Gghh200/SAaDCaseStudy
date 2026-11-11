@@ -1,4 +1,5 @@
 using PgrStudentManagement.Web.Modules.Attendance.Models;
+using PgrStudentManagement.Web.Modules.Sessions.Models;
 
 namespace PgrStudentManagement.Web.Modules.Attendance.Data;
 
@@ -10,11 +11,15 @@ public class SessionsStorage
         {
             SessionId = "S100001",
             Time = new DateTime(),
+            Code = "123456",
+            Title = "S1"
         },
         new Session
         {
             SessionId = "S100002",
-            Time = new DateTime()
+            Time = new DateTime(),
+            Code = "123456",
+            Title = "S2"
         }
     ];
 
@@ -24,15 +29,13 @@ public class SessionsStorage
         {
             SessionId = "S100001",
             StudentNumber = "S100001",
-            Attended = false,
-            Code = "123456"
+            Attended = Attended.No
         },
         new StudentAssignment
         {
             SessionId = "S100001",
             StudentNumber = "S100002",
-            Attended = false,
-            Code = "123456"
+            Attended = Attended.No
         }
     ];
 
@@ -42,11 +45,15 @@ public class SessionsStorage
         {
             SessionId = "S100001",
             StaffNumber = "STAFF001",
+            Title = "S1",
+            Time = new DateTime()
         },
         new StaffAssignment
         {
             SessionId = "S100001",
             StaffNumber = "STAFF002",
+            Title = "S2",
+            Time = new DateTime()
         }
     ];
 
@@ -85,15 +92,17 @@ public class SessionsStorage
 
     public void StudentAttendanceStudent(string studentNumber, string code)
     {
-        int studentAssignmentIndex = _studentAssignments.FindIndex(assignment => assignment.StudentNumber == studentNumber && assignment.Code == code);
-            if(studentAssignmentIndex != -1){
-                _studentAssignments[studentAssignmentIndex].Attended = true;
-                _studentAssignments[studentAssignmentIndex].UpdatedBy = studentNumber;
-                _studentAssignments[studentAssignmentIndex].UpdatedOn = new DateTime();
-            }
+        List<StudentAssignment> sessionsAssignments = _studentAssignments.FindAll(assignment => assignment.StudentNumber == studentNumber);
+        string? sessionId = _sessions.Find(session => _studentAssignments.Any(assignment => assignment.SessionId == session.SessionId) && session.Code == code)?.SessionId;
+        int index = _studentAssignments.FindIndex(assignment => assignment.SessionId == sessionId);
+        if(index != -1){
+            _studentAssignments[index].Attended = Attended.Yes;
+            _studentAssignments[index].UpdatedBy = studentNumber;
+            _studentAssignments[index].UpdatedOn = new DateTime();
+        }
     }
 
-    public void StudentAttendanceStaff(string studentNumber, string sessionId, string staffNumber, bool attendance)
+    public void StudentAttendanceStaff(string studentNumber, string sessionId, string staffNumber, Attended attendance)
     {
         int staffAssignmentIndex = _staffAssignments.FindIndex(assignment => assignment.SessionId == sessionId && assignment.StaffNumber == staffNumber);
         if(staffAssignmentIndex != -1){

@@ -1,0 +1,39 @@
+@using PgrStudentManagement.Web.Modules.Sessions.Models
+@model IReadOnlyList<PgrStudentManagement.Web.Modules.Attendance.Models.StudentAssignment>
+
+<table class="table">
+        <thead>
+            <tr>
+                <th>StudentNumber</th>
+                <th>Current Attendance</th>
+                <th>New Attendance</th>
+                <th>Update</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var assignment in Model)
+        {
+            <tr>
+                <form asp-controller="Staff" method="post" asp-action="StudentAttendanceStaff"
+                    asp-route-studentNumber="@assignment.StudentNumber"
+                    asp-route-sessionId="@assignment.SessionId"
+                    asp-route-staffNumber="STAFF001">
+                <td>@assignment.StudentNumber</td>
+                <td>@assignment.Attended</td>
+                <td>
+                    <select id="attendance"
+                        name="attendance"
+                        asp-items="Html.GetEnumSelectList<Attended>()"
+                        class="form-select">
+                    </select>
+                </td>
+                <td>
+                    <button type="submit" class="btn btn-primary">
+                        Update
+                    </button>
+                </td>
+                </form>
+            </tr>
+        }
+        </tbody>
+    </table>

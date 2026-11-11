@@ -21,14 +21,15 @@ builder.Services.AddScoped<IStudentLookup, StudentLookup>();
 // Academic Supervisors Module
 builder.Services.AddSingleton<StaffStorage>();
 builder.Services.AddScoped<StaffService>();
-builder.Services.AddScoped<IStaffLookup>(provider =>
-    provider.GetRequiredService<StaffService>());
+builder.Services.AddScoped<IStaffLookup, StaffLookup>();
 
 
 builder.Services.AddSingleton<SessionsStorage>();
 builder.Services.AddScoped<SessionService>();
-builder.Services.AddScoped<IStudentAttendance>(provider =>
-    provider.GetRequiredService<SessionService>());
+builder.Services.AddScoped<IStudentAttendance, StudentAttendanceClass>();
+builder.Services.AddScoped<IGetAssignments, GetAssignmentsClass>();
+builder.Services.AddScoped<IGetStudentsForSession, GetStudentsForSessionClass>();
+builder.Services.AddScoped<IStudentAttendanceStaff, StudentAttendanceStaffClass>();
 
 var app = builder.Build();
 

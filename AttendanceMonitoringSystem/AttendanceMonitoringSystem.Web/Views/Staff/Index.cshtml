@@ -1,2 +1,25 @@
-@model PgrStudentManagement.Web.Modules.Staff.Models.TeachingStaff
-<p>Test</p>
+@model IReadOnlyList<PgrStudentManagement.Web.Modules.Attendance.Models.StaffAssignment>
+<table class="table">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Time</th>
+                <th>Select</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var assignment in Model)
+        {
+            <tr>
+                <td>@assignment.Title</td>
+                <td>@assignment.Time</td>
+                <td>
+                    <a asp-controller="Staff" asp-action="Session"
+                       asp-route-sessionId="@assignment.SessionId">
+                        Select
+                    </a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
