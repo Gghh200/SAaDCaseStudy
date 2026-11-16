@@ -7,6 +7,8 @@ using PgrStudentManagement.Web.Modules.Staff.Contracts;
 using PgrStudentManagement.Web.Modules.Attendance.Data;
 using PgrStudentManagement.Web.Modules.Attendance.Contracts;
 using PgrStudentManagement.Web.Modules.Attendance.Services;
+using PgrStudentManagement.Web.Modules.Students.Data.Daos;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -17,6 +19,11 @@ builder.Services.AddControllersWithViews();
 builder.Services.AddSingleton<StudentStorage>();
 builder.Services.AddScoped<StudentService>();
 builder.Services.AddScoped<IStudentLookup, StudentLookup>();
+builder.Services.AddScoped<StudentDao>();
+builder.Services.AddDbContext<StudentManagementDbContext>(
+    options => options.UseNpgsql(builder.Configuration.GetConnectionString("StudentManagementDatabase")
+    )
+);
 
 // Academic Supervisors Module
 builder.Services.AddSingleton<StaffStorage>();
@@ -53,5 +60,10 @@ app.MapControllerRoute(
     pattern: "{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
 
+using (var scope = app.Services.CreateScope()) {
+    var context = scope.ServiceProvider.GetRequiredService<StudentManagementDbContext>();
+    await context.Database.MigrateAsync();
+    await StudentDataSeeder.SeedAsync(context);
+}
 
 app.Run();
