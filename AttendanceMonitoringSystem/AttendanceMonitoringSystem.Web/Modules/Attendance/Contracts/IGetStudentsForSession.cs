@@ -4,5 +4,5 @@ namespace PgrStudentManagement.Web.Modules.Attendance.Contracts;
 
 public interface IGetStudentsForSession
 {
-    IReadOnlyList<StudentAssignment> GetStudentsForSession(string sessionId);
+    Task<IReadOnlyList<StudentAssignment>> GetStudentsForSessionAsync(string sessionId);
 }

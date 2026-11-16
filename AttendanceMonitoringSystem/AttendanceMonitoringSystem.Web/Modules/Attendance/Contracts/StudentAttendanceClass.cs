@@ -1,18 +1,18 @@
-using PgrStudentManagement.Web.Modules.Attendance.Data;
+using PgrStaffManagement.Web.Modules.Sessions.Data.Daos;
 
 namespace PgrStudentManagement.Web.Modules.Attendance.Contracts;
 
 public class StudentAttendanceClass : IStudentAttendance
 {
-    private readonly SessionsStorage _sessionsStorage;
-
-    public StudentAttendanceClass(SessionsStorage sessionsStorage)
+    private readonly SessionDao _sessionDao;
+    
+    public StudentAttendanceClass(SessionDao sessionDao)
     {
-        _sessionsStorage = sessionsStorage;
+        _sessionDao = sessionDao;
     }
 
-    public void LogStudentAttendanceStudent(string studentNumber, string code)
+    public async Task StudentAttendanceStudentAsync(string studentNumber, string code)
     {
-        _sessionsStorage.StudentAttendanceStudent(studentNumber, code);
+        await _sessionDao.StudentAttendanceStudentAsync(studentNumber, code);
     }
 }

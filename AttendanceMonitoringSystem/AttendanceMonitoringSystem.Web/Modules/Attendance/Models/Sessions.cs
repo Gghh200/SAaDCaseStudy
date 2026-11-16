@@ -1,9 +1,21 @@
+using System.ComponentModel.DataAnnotations;
+
 namespace PgrStudentManagement.Web.Modules.Attendance.Models;
 
 public class Session
 {
+    [Key]
+    [MaxLength(20)]
     public string SessionId { get; set; } = string.Empty;
+
+    [Required]
     public DateTime Time { get; set; }
+
+    [Key]
+    [Length(6, 6)]
     public string Code { get; set; } = string.Empty;
+
+    [Key]
+    [MaxLength(20)]
     public string Title { get; set; } = string.Empty;
 }

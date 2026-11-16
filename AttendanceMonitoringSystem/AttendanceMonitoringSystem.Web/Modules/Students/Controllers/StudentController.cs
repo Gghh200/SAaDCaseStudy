@@ -13,17 +13,17 @@ public class StudentController : Controller
         _studentService = studentService;
     }
 
-    public IActionResult Index(string studentNumber)
+    public async Task<IActionResult> Index(string studentNumber)
     {
-        var students = _studentService.GetStudent(studentNumber);
+        var students = await _studentService.GetStudentAsync(studentNumber);
 
         return View(students);
     }
 
     [HttpPost]
-    public IActionResult StudentAttendance(string studentNumber, string code)
+    public async Task<IActionResult> StudentAttendance(string studentNumber, string code)
     {
-        _studentService.StudentAttendance(studentNumber, code);
+        await _studentService.StudentAttendance(studentNumber, code);
 
         return RedirectToAction(
             nameof(Index));

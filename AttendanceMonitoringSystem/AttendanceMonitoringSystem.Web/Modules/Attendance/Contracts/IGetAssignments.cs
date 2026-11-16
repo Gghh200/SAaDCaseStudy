@@ -4,5 +4,5 @@ namespace PgrStudentManagement.Web.Modules.Attendance.Contracts;
 
 public interface IGetAssignments
 {
-    IReadOnlyList<StaffAssignment> GetStaffAssignments(string staffNumber);
+    Task<IReadOnlyList<StaffAssignment>> GetAssignmentsForStaffAsync(string staffNumber);
 }

@@ -1,19 +1,19 @@
-using PgrStudentManagement.Web.Modules.Attendance.Data;
+using PgrStaffManagement.Web.Modules.Sessions.Data.Daos;
 using PgrStudentManagement.Web.Modules.Attendance.Models;
 
 namespace PgrStudentManagement.Web.Modules.Attendance.Contracts;
 
 public class GetAssignmentsClass : IGetAssignments
 {
-    private readonly SessionsStorage _sessionsStorage;
+    private readonly SessionDao _sessionDao;
 
-    public GetAssignmentsClass(SessionsStorage sessionsStorage)
+    public GetAssignmentsClass(SessionDao sessionDao)
     {
-        _sessionsStorage = sessionsStorage;
+        _sessionDao = sessionDao;
     }
 
-    public IReadOnlyList<StaffAssignment> GetStaffAssignments(string staffNumber)
+    public async Task<IReadOnlyList<StaffAssignment>> GetAssignmentsForStaffAsync(string staffNumber)
     {
-        return _sessionsStorage.GetAssignmentsForStaff(staffNumber);
+        return await _sessionDao.GetAssignmentsForStaffAsync(staffNumber);
     }
 }

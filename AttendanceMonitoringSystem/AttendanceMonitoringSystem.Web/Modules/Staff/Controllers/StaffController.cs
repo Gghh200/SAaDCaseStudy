@@ -14,28 +14,28 @@ public class StaffController : Controller
         _staffService = supervisorService;
     }
 
-    public IActionResult Index(string staffNumber)
+    public async Task<IActionResult> Index(string staffNumber)
     {
-        IReadOnlyList<StaffAssignment> staffAssignments = _staffService.GetAssignments(staffNumber);
+        IReadOnlyList<StaffAssignment> staffAssignments = await _staffService.GetAssignmentsAsync(staffNumber);
 
         return View(staffAssignments);
     }
 
     [HttpGet]
-    public IActionResult Session(string sessionId)
+    public async Task<IActionResult> SessionAsync(string sessionId)
     {
-        IReadOnlyList<StudentAssignment> students = _staffService.GetStudentsForSession(sessionId);
+        IReadOnlyList<StudentAssignment> students = await _staffService.GetStudentsForSessionAsync(sessionId);
 
         return View(students);
     }
 
     [HttpPost]
-    public IActionResult StudentAttendanceStaff(string studentNumber, string sessionId, string staffNumber, Attended attendance)
+    public async Task<IActionResult> StudentAttendanceStaff(string studentNumber, string sessionId, string staffNumber, Attended attendance)
     {
-        _staffService.StudentAttendanceStaff(studentNumber, sessionId, staffNumber, attendance);
+        await _staffService.StudentAttendanceStaffAsync(studentNumber, sessionId, staffNumber, attendance);
 
         return RedirectToAction(
-            nameof(Session),
+            nameof(SessionAsync),
             new { sessionId });
     }
 }

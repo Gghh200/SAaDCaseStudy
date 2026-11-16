@@ -2,7 +2,6 @@ using PgrStaffManagement.Web.Modules.Staff.Data.Daos;
 using PgrStudentManagement.Web.Modules.Attendance.Contracts;
 using PgrStudentManagement.Web.Modules.Attendance.Models;
 using PgrStudentManagement.Web.Modules.Sessions.Models;
-using PgrStudentManagement.Web.Modules.Staff.Data;
 using PgrStudentManagement.Web.Modules.Staff.Models;
 
 namespace PgrStudentManagement.Web.Modules.Staff.Services;
@@ -25,7 +24,7 @@ public class StaffService
 
     public async Task<IReadOnlyList<TeachingStaff>> GetStaffMultiple(CancellationToken cancellationToken = default)
     {
-         var staff = await _staffDao.GetStaffAsyncMultiple(cancellationToken);
+         var staff = await _staffDao.GetStaffMultipleAsync(cancellationToken);
 
         return staff
             .OrderBy(student => student.LastName)
@@ -43,18 +42,18 @@ public class StaffService
             cancellationToken);
     }
 
-    public void StudentAttendanceStaff(string studentNumber, string sessionId, string staffNumber, Attended attendance)
+    public async Task StudentAttendanceStaffAsync(string studentNumber, string sessionId, string staffNumber, Attended attendance)
     {
-        _studentAttendanceStaff.LogStudentAttendanceStaff(studentNumber, sessionId, staffNumber, attendance);
+        await _studentAttendanceStaff.LogStudentAttendanceStaffAsync(studentNumber, sessionId, staffNumber, attendance);
     }
 
-    public IReadOnlyList<StaffAssignment> GetAssignments(string studentNumber)
+    public async Task<IReadOnlyList<StaffAssignment>> GetAssignmentsAsync(string studentNumber)
     {
-        return _getAssignments.GetStaffAssignments(studentNumber);
+        return  await _getAssignments.GetAssignmentsForStaffAsync(studentNumber);
     }
 
-    public IReadOnlyList<StudentAssignment> GetStudentsForSession(string sessionId)
+    public async Task<IReadOnlyList<StudentAssignment>> GetStudentsForSessionAsync(string sessionId)
     {
-        return _getStudentsForSession.GetStudentsForSession(sessionId);
+        return await _getStudentsForSession.GetStudentsForSessionAsync(sessionId);
     }
 }

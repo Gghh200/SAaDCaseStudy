@@ -4,7 +4,7 @@ using PgrStudentManagement.Web.Modules.Staff.Models;
 namespace PgrStaffManagement.Web.Modules.Staffs.Data;
 
 public static class StaffDataSeeder {
-    public static async Task SeedAsync (StaffManagementDbContext context) {
+    public static async Task SeedAsync (StudentManagementDbContext context) {
         if (await context.Staff.AnyAsync()) {
             return;
         }

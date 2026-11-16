@@ -5,14 +5,14 @@ namespace PgrStaffManagement.Web.Modules.Staff.Data.Daos;
 
 public class StaffDao
 {
-    private readonly StaffManagementDbContext _context;
+    private readonly StudentManagementDbContext _context;
 
-    public StaffDao(StaffManagementDbContext context)
+    public StaffDao(StudentManagementDbContext context)
     {
         _context = context;
     }
 
-    public async Task<IReadOnlyList<TeachingStaff>> GetStaffAsyncMultiple(
+    public async Task<IReadOnlyList<TeachingStaff>> GetStaffMultipleAsync(
         CancellationToken cancellationToken = default)
     {
         return await _context.Staff

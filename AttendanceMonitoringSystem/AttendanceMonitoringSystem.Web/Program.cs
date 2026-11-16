@@ -3,11 +3,12 @@ using PgrStudentManagement.Web.Modules.Students.Data;
 using PgrStudentManagement.Web.Modules.Students.Services;
 using PgrStudentManagement.Web.Modules.Staff.Services;
 using PgrStudentManagement.Web.Modules.Staff.Contracts;
-using PgrStudentManagement.Web.Modules.Attendance.Data;
 using PgrStudentManagement.Web.Modules.Attendance.Contracts;
 using PgrStudentManagement.Web.Modules.Attendance.Services;
 using PgrStudentManagement.Web.Modules.Students.Data.Daos;
 using Microsoft.EntityFrameworkCore;
+using PgrStaffManagement.Web.Modules.Staff.Data.Daos;
+using PgrStaffManagement.Web.Modules.Sessions.Data.Daos;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -25,11 +26,12 @@ builder.Services.AddDbContext<StudentManagementDbContext>(
 
 // Academic Supervisors Module
 builder.Services.AddScoped<StaffService>();
+builder.Services.AddScoped<StaffDao>();
 builder.Services.AddScoped<IStaffLookup, StaffLookup>();
 
 
-builder.Services.AddSingleton<SessionsStorage>();
 builder.Services.AddScoped<SessionService>();
+builder.Services.AddScoped<SessionDao>();
 builder.Services.AddScoped<IStudentAttendance, StudentAttendanceClass>();
 builder.Services.AddScoped<IGetAssignments, GetAssignmentsClass>();
 builder.Services.AddScoped<IGetStudentsForSession, GetStudentsForSessionClass>();

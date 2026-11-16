@@ -17,7 +17,7 @@ public class StudentService
 
     public async Task<IReadOnlyList<Student>> GetStudentsAsync(CancellationToken cancellationToken = default)
     {
-         var students = await _studentDao.GetStudentsAsync(cancellationToken);
+        var students = await _studentDao.GetStudentsAsync(cancellationToken);
 
         return students
             .OrderBy(student => student.LastName)
@@ -35,8 +35,8 @@ public class StudentService
             cancellationToken);
     }
 
-    public void StudentAttendance(string studentNumber, string code)
+    public async Task StudentAttendance(string studentNumber, string code)
     {
-        _studentAttendance.LogStudentAttendanceStudent(studentNumber, code);
+        await _studentAttendance.StudentAttendanceStudentAsync(studentNumber, code);
     }
 }
