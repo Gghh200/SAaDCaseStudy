@@ -1,7 +1,7 @@
+using PgrStaffManagement.Web.Modules.Staff.Data.Daos;
 using PgrStudentManagement.Web.Modules.Attendance.Contracts;
 using PgrStudentManagement.Web.Modules.Attendance.Models;
 using PgrStudentManagement.Web.Modules.Sessions.Models;
-using PgrStudentManagement.Web.Modules.Staff.Contracts;
 using PgrStudentManagement.Web.Modules.Staff.Data;
 using PgrStudentManagement.Web.Modules.Staff.Models;
 
@@ -9,44 +9,38 @@ namespace PgrStudentManagement.Web.Modules.Staff.Services;
 
 public class StaffService
 {
-    private readonly StaffStorage _staffStorage;
     private readonly IStudentAttendanceStaff _studentAttendanceStaff;
     private readonly IGetAssignments _getAssignments;
     private readonly IGetStudentsForSession _getStudentsForSession;
+    private readonly StaffDao _staffDao;
+
     public StaffService(
-        StaffStorage staffStorage, IStudentAttendanceStaff studentAttendanceStaff, IGetAssignments getAssignments, IGetStudentsForSession getStudentsForSession)
+        IStudentAttendanceStaff studentAttendanceStaff, IGetAssignments getAssignments, IGetStudentsForSession getStudentsForSession, StaffDao staffDao)
     {
-        _staffStorage = staffStorage;
         _studentAttendanceStaff = studentAttendanceStaff;
         _getAssignments = getAssignments;
         _getStudentsForSession = getStudentsForSession;
+        _staffDao = staffDao;
     }
 
-    public IReadOnlyList<TeachingStaff> GetStaffMultiple()
+    public async Task<IReadOnlyList<TeachingStaff>> GetStaffMultiple(CancellationToken cancellationToken = default)
     {
-        return _staffStorage
-            .GetStaffMultiple()
-            .OrderBy(s => s.LastName)
-            .ThenBy(s => s.FirstName)
+         var staff = await _staffDao.GetStaffAsyncMultiple(cancellationToken);
+
+        return staff
+            .OrderBy(student => student.LastName)
+            .ThenBy(student => student.FirstName)
+            .ThenBy(student => student.StaffNumber)
             .ToList();
     }
 
-    public TeachingStaff? GetStaff(string staffNumber)
+    public Task<TeachingStaff?> GetStaffAsync(
+        string studentNumber,
+        CancellationToken cancellationToken = default)
     {
-        return _staffStorage.GetStaff(staffNumber);
-    }
-
-    public StaffSummary? GetStaffSummary(string staffNumber)
-    {
-        var student = _staffStorage.GetStaff(staffNumber);
-        if (student is null)
-        {
-            return null;
-        }
-
-        return new StaffSummary(
-            student.StaffNumber,
-            student.FullName);
+        return _staffDao.GetStaffAsync(
+            studentNumber,
+            cancellationToken);
     }
 
     public void StudentAttendanceStaff(string studentNumber, string sessionId, string staffNumber, Attended attendance)

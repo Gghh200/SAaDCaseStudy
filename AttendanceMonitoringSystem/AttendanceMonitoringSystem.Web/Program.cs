@@ -1,7 +1,6 @@
 using PgrStudentManagement.Web.Modules.Students.Contracts;
 using PgrStudentManagement.Web.Modules.Students.Data;
 using PgrStudentManagement.Web.Modules.Students.Services;
-using PgrStudentManagement.Web.Modules.Staff.Data;
 using PgrStudentManagement.Web.Modules.Staff.Services;
 using PgrStudentManagement.Web.Modules.Staff.Contracts;
 using PgrStudentManagement.Web.Modules.Attendance.Data;
@@ -16,7 +15,6 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllersWithViews();
 
 // Students Module
-builder.Services.AddSingleton<StudentStorage>();
 builder.Services.AddScoped<StudentService>();
 builder.Services.AddScoped<IStudentLookup, StudentLookup>();
 builder.Services.AddScoped<StudentDao>();
@@ -26,7 +24,6 @@ builder.Services.AddDbContext<StudentManagementDbContext>(
 );
 
 // Academic Supervisors Module
-builder.Services.AddSingleton<StaffStorage>();
 builder.Services.AddScoped<StaffService>();
 builder.Services.AddScoped<IStaffLookup, StaffLookup>();
 

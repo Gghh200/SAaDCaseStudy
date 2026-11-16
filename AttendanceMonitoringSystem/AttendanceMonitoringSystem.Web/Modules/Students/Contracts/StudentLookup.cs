@@ -1,19 +1,19 @@
-using PgrStudentManagement.Web.Modules.Students.Data;
+using PgrStudentManagement.Web.Modules.Students.Data.Daos;
 
 namespace PgrStudentManagement.Web.Modules.Students.Contracts;
 
 public class StudentLookup : IStudentLookup
 {
-    private readonly StudentStorage _studentStorage;
+    private readonly StudentDao _studentDao;
 
-    public StudentLookup(StudentStorage studentStorage)
+    public StudentLookup(StudentDao studentDao)
     {
-        _studentStorage = studentStorage;
+        _studentDao = studentDao;
     }
 
-    public StudentSummary? GetStudentSummary(string studentNumber)
+    public async Task<StudentSummary?> GetStudentSummaryAsync(string studentNumber)
     {
-        var student = _studentStorage.GetStudent(studentNumber);
+        var student = await _studentDao.GetStudentAsync(studentNumber);
         if (student is null)
         {
             return null;
@@ -23,4 +23,4 @@ public class StudentLookup : IStudentLookup
             student.StudentNumber,
             student.FullName);
     }
-}
+} 

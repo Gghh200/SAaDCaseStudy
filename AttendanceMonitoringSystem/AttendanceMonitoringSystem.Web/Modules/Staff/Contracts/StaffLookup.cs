@@ -1,19 +1,20 @@
-using PgrStudentManagement.Web.Modules.Staff.Data;
+
+using PgrStaffManagement.Web.Modules.Staff.Data.Daos;
 
 namespace PgrStudentManagement.Web.Modules.Staff.Contracts;
 
 public class StaffLookup : IStaffLookup
 {
-    private readonly StaffStorage _staffStorage;
+    private readonly StaffDao _staffDao;
 
-    public StaffLookup(StaffStorage staffStorage)
+    public StaffLookup(StaffDao staffDao)
     {
-        _staffStorage = staffStorage;
+        _staffDao = staffDao;
     }
 
-    public StaffSummary? GetStaffSummary(string staffNumber)
+    public async Task<StaffSummary?> GetStaffSummaryAsync(string staffNumber)
     {
-        var staff = _staffStorage.GetStaff(staffNumber);
+        var staff = await _staffDao.GetStaffAsync(staffNumber);
         if (staff is null)
         {
             return null;

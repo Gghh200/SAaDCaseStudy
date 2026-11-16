@@ -1,5 +1,3 @@
-using PgrStudentManagement.Web.Modules.Students.Contracts;
-using PgrStudentManagement.Web.Modules.Students.Data;
 using PgrStudentManagement.Web.Modules.Students.Models;
 using PgrStudentManagement.Web.Modules.Attendance.Contracts;
 using PgrStudentManagement.Web.Modules.Students.Data.Daos;
@@ -8,13 +6,11 @@ namespace PgrStudentManagement.Web.Modules.Students.Services;
 
 public class StudentService 
 {
-    private readonly StudentStorage _studentStorage;
     private readonly IStudentAttendance _studentAttendance;
     private readonly StudentDao _studentDao;
 
-    public StudentService(StudentStorage studentStorage, IStudentAttendance studentAttendance, StudentDao studentDao)
+    public StudentService(IStudentAttendance studentAttendance, StudentDao studentDao)
     {
-        _studentStorage = studentStorage;
         _studentAttendance = studentAttendance;
         _studentDao = studentDao;
     }
