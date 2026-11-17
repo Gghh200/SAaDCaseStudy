@@ -11,11 +11,11 @@ public class Session
     [Required]
     public DateTime Time { get; set; }
 
-    [Key]
+    [Required]
     [Length(6, 6)]
     public string Code { get; set; } = string.Empty;
 
-    [Key]
+    [Required]
     [MaxLength(20)]
     public string Title { get; set; } = string.Empty;
 }
