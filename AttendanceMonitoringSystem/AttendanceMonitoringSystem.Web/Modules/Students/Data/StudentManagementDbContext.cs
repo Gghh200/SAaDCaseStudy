@@ -21,6 +21,7 @@ public class StudentManagementDbContext : DbContext {
         base.OnModelCreating(modelBuilder);
         ConfigureStudents(modelBuilder);
         ConfigureStaff(modelBuilder);
+        ConfigureSession(modelBuilder);
     }
 
     private static void ConfigureStudents(ModelBuilder modelBuilder)
@@ -73,7 +74,7 @@ public class StudentManagementDbContext : DbContext {
 
         modelBuilder.Entity<StaffAssignment>(entity =>
         {
-            entity.ToTable("StudentAssignments");
+            entity.ToTable("StaffAssignments");
             entity.HasKey(assignment => new
                 {
                     assignment.SessionId,

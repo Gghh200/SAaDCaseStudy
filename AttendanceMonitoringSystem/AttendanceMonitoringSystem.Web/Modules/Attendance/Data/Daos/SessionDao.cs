@@ -44,15 +44,18 @@ public class SessionDao
 
     public async Task<IReadOnlyList<StudentAssignment>> GetStudentsForSessionAsync(string sessionId, CancellationToken cancellationToken = default)
     {
+
         return await _context.StudentAssignment
-            .Where(a => string.Equals(a.SessionId, sessionId, StringComparison.OrdinalIgnoreCase))
+            .AsNoTracking()
+            .Where(Session => Session.SessionId == sessionId)
             .ToListAsync(cancellationToken);
     }
 
         public async Task<IReadOnlyList<StaffAssignment>> GetAssignmentsForStaffAsync(string staffNumber, CancellationToken cancellationToken = default)
     {
         return await _context.StaffAssignment
-            .Where(a => string.Equals(a.StaffNumber, staffNumber, StringComparison.OrdinalIgnoreCase))
+            .AsNoTracking()
+            .Where(session => session.StaffNumber == staffNumber)
             .ToListAsync(cancellationToken);
     }
 

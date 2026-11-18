@@ -19,10 +19,7 @@ builder.Services.AddControllersWithViews();
 builder.Services.AddScoped<StudentService>();
 builder.Services.AddScoped<IStudentLookup, StudentLookup>();
 builder.Services.AddScoped<StudentDao>();
-builder.Services.AddDbContext<StudentManagementDbContext>(
-    options => options.UseNpgsql(builder.Configuration.GetConnectionString("StudentManagementDatabase")
-    )
-);
+builder.Services.AddDbContext<StudentManagementDbContext>(options => options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
 
 // Academic Supervisors Module
 builder.Services.AddScoped<StaffService>();
