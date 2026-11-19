@@ -22,7 +22,7 @@ public class StaffController : Controller
     }
 
     [HttpGet]
-    public async Task<IActionResult> SessionAsync(string sessionId)
+    public async Task<IActionResult> Session(string sessionId)
     {
         IReadOnlyList<StudentAssignment> students = await _staffService.GetStudentsForSessionAsync(sessionId);
 
@@ -35,7 +35,7 @@ public class StaffController : Controller
         await _staffService.StudentAttendanceStaffAsync(studentNumber, sessionId, staffNumber, attendance);
 
         return RedirectToAction(
-            nameof(SessionAsync),
+            nameof(Session),
             new { sessionId });
     }
 }

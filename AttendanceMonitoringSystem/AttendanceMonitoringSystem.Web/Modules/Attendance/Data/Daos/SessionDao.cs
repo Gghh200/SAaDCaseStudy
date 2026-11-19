@@ -77,10 +77,11 @@ public class SessionDao
     {
         StaffAssignment? staffAssignments = await _context.StaffAssignment.FirstOrDefaultAsync(assignment => assignment.SessionId == sessionId && assignment.StaffNumber == staffNumber);
         if(!(staffAssignments is null)){
+            Console.WriteLine("test");
             var studentAssignment = await _context.StudentAssignment.FirstOrDefaultAsync(assignment => assignment.SessionId == sessionId && assignment.StudentNumber == studentNumber);
             if (!(studentAssignment is null))
             {
-                studentAssignment.Attended = Attended.Yes;
+                studentAssignment.Attended = attendance;
                 studentAssignment.UpdatedBy = staffNumber;
                 studentAssignment.UpdatedOn = new DateTime();
             }
