@@ -9,6 +9,7 @@ using PgrStudentManagement.Web.Modules.Students.Data.Daos;
 using Microsoft.EntityFrameworkCore;
 using PgrStaffManagement.Web.Modules.Staff.Data.Daos;
 using PgrStaffManagement.Web.Modules.Sessions.Data.Daos;
+using PgrStaffManagement.Web.Modules.Staffs.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -60,6 +61,8 @@ using (var scope = app.Services.CreateScope()) {
     var context = scope.ServiceProvider.GetRequiredService<StudentManagementDbContext>();
     await context.Database.MigrateAsync();
     await StudentDataSeeder.SeedAsync(context);
+    await StaffDataSeeder.SeedAsync(context);
+    await SessionDataSeeder.SeedAsync(context);
 }
 
 app.Run();
