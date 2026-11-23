@@ -36,6 +36,25 @@
                         </li>
                     </ul>
                 </div>
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <span>
+                        Signed in as @User.Identity.Name
+                    </span>
+
+                    <form asp-controller="Account"
+                        asp-action="Logout"
+                        method="post">
+                        <button type="submit">Sign out</button>
+                    </form>
+                }
+                else
+                {
+                    <a asp-controller="Account"
+                    asp-action="Login">
+                        Sign in
+                    </a>
+                }
             </div>
         </nav>
     </header>

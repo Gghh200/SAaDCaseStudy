@@ -10,6 +10,9 @@ using Microsoft.EntityFrameworkCore;
 using PgrStaffManagement.Web.Modules.Staff.Data.Daos;
 using PgrStaffManagement.Web.Modules.Sessions.Data.Daos;
 using PgrStaffManagement.Web.Modules.Staffs.Data;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using PgrStudentManagement.Adapters.Web.Authentication.Configuration;
+using PgrStudentManagement.Business.Security;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -34,6 +37,54 @@ builder.Services.AddScoped<IStudentAttendance, StudentAttendanceClass>();
 builder.Services.AddScoped<IGetAssignments, GetAssignmentsClass>();
 builder.Services.AddScoped<IGetStudentsForSession, GetStudentsForSessionClass>();
 builder.Services.AddScoped<IStudentAttendanceStaff, StudentAttendanceStaffClass>();
+
+builder.Services
+.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+.AddCookie(options =>
+{
+    options.LoginPath = "/account/login";
+    options.AccessDeniedPath = "/account/access-denied";
+
+    options.Cookie.Name = "PgrStudentManagement.Auth";
+
+    options.Cookie.HttpOnly = true;
+    options.Cookie.SameSite = SameSiteMode.Lax;
+
+    options.SlidingExpiration = true;
+    options.ExpireTimeSpan = TimeSpan.FromMinutes(30);
+});
+
+builder.Services.AddAuthorization(options =>
+{
+    options.AddPolicy(
+        AppPolicies.StudentsGet,
+        policy => policy.RequireRole(
+            AppRoles.Student));
+
+    options.AddPolicy(
+        AppPolicies.StudentAttendance,
+        policy => policy.RequireRole(
+            AppRoles.Student));
+
+    options.AddPolicy(
+        AppPolicies.StaffGet,
+        policy => policy.RequireRole(
+            AppRoles.Staff));
+
+    options.AddPolicy(
+        AppPolicies.StaffSession,
+        policy => policy.RequireRole(
+            AppRoles.Staff));
+
+    options.AddPolicy(
+        AppPolicies.StudentAttendanceStaff,
+        policy => policy.RequireRole(
+            AppRoles.Staff));
+});
+
+builder.Services.Configure<DemoAuthenticationOptions>(
+    builder.Configuration.GetSection(
+        DemoAuthenticationOptions.SectionName));
 
 var app = builder.Build();
 
@@ -64,5 +115,8 @@ using (var scope = app.Services.CreateScope()) {
     await StaffDataSeeder.SeedAsync(context);
     await SessionDataSeeder.SeedAsync(context);
 }
+
+app.UseAuthentication();
+app.UseAuthorization();
 
 app.Run();
