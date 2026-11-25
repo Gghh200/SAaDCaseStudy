@@ -67,7 +67,7 @@ public static class SessionDataSeeder {
             AssignmentId = "0",
             SessionId = "S100001",
             StudentNumber = "S100001",
-            Attended = Attended.No
+            Attended = Attended.Not_Recorded
         };
 
         context.StudentAssignment.AddRange(

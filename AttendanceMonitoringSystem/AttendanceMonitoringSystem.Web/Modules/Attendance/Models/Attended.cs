@@ -2,6 +2,10 @@ namespace PgrStudentManagement.Web.Modules.Sessions.Models;
 
 public enum Attended
 {
-    Yes,
-    No
+    Present,
+    Absent, 
+    Authorized_Absence, 
+    Lat_eArrival, 
+    Left_Early, 
+    Not_Recorded
 }

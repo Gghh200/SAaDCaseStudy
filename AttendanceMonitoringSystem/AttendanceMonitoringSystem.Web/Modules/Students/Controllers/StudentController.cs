@@ -25,17 +25,25 @@ public class StudentController : Controller
     {
         var students = await _studentService.GetStudentAsync(studentNumber);
 
-        return View(students);
+        return View(new StudentAttendanceViewModel{});
     }
 
     [Authorize(Policy = AppPolicies.StudentAttendance)]
     [HttpPost]
-    public async Task<IActionResult> StudentAttendance(string studentNumber, string code)
+    public async Task<IActionResult> Index(StudentAttendanceViewModel model)
     {
-        await _studentService.StudentAttendance(studentNumber, code);
+        var valid = await _studentService.StudentAttendance(model.StudentNumber, model.Code);
 
-        return RedirectToAction(
-            nameof(Index));
+        if (!valid)
+        {
+            ModelState.AddModelError(
+                string.Empty,
+                "Invalid code");
+
+            return View(model);
+        }
+
+        return RedirectToAction(nameof(Index));
     }
 
     [AllowAnonymous]

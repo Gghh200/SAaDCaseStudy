@@ -59,18 +59,21 @@ public class SessionDao
             .ToListAsync(cancellationToken);
     }
 
-    public async Task StudentAttendanceStudentAsync(string studentNumber, string code, CancellationToken cancellationToken = default)
+    public async Task<bool> StudentAttendanceStudentAsync(string studentNumber, string code, CancellationToken cancellationToken = default)
     {
         StudentAssignment? assignments = await _context.StudentAssignment.FirstOrDefaultAsync(assignments => assignments.StudentNumber == studentNumber && _context.Sessions.Any(session => session.SessionId == assignments.SessionId && session.Code == code));
 
         if (!(assignments is null))
         {
-            assignments.Attended = Attended.Yes;
+            assignments.Attended = Attended.Not_Recorded;
             assignments.UpdatedBy = studentNumber;
             assignments.UpdatedOn = new DateTime();
+            await _context.SaveChangesAsync(cancellationToken);
+
+            return true;
         }
 
-        await _context.SaveChangesAsync(cancellationToken);
+        return false;
     }
 
     public async Task StudentAttendanceStaffAsync(string studentNumber, string sessionId, string staffNumber, Attended attendance, CancellationToken cancellationToken = default)

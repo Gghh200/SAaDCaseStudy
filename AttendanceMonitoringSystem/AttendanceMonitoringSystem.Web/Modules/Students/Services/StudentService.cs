@@ -35,9 +35,9 @@ public class StudentService
             cancellationToken);
     }
 
-    public async Task StudentAttendance(string studentNumber, string code)
+    public async Task<bool> StudentAttendance(string studentNumber, string code)
     {
-        await _studentAttendance.StudentAttendanceStudentAsync(studentNumber, code);
+        return await _studentAttendance.StudentAttendanceStudentAsync(studentNumber, code);
     }
 
     public async Task<bool> Login(string studentNumber, string password)

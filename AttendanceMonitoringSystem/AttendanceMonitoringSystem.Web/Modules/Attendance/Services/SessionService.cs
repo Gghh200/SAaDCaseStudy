@@ -56,13 +56,15 @@ public class SessionService
         return true;
     }
 
-    public async Task LogStudentAttendanceStudent(string studentNumber, string code)
+    public async Task<bool> LogStudentAttendanceStudent(string studentNumber, string code)
     {
         StudentSummary? student = await _studentLookup.GetStudentSummaryAsync(studentNumber);
 
         if(student != null )
         {
-            await _sessionDao.StudentAttendanceStudentAsync(studentNumber, code);
+            return await _sessionDao.StudentAttendanceStudentAsync(studentNumber, code);
         }
+
+        return false;
     }
 }

@@ -6,15 +6,16 @@ control StudentService as "Student Service"
 entity StudentDoa as "Student Doa"
 
 Student -> View : Select view
-View -> StudentController : Name
+View -> StudentController : Enter Code
 activate StudentController
-StudentController -> StudentService : LogStudent
+StudentController -> StudentService : ProcessName
 activate StudentService
-StudentService -> StudentDoa : LogStudent
+StudentService -> StudentDoa : ProcessName
 activate StudentDoa
-StudentDoa -> StudentDoa : Process Request
+StudentDoa -> StudentDoa : Check code is correct
 
-alt Scucessfully Submitted
+alt Successfully Submitted
+    StudentDoa -> StudentDoa : Update attendance
     StudentService <- StudentDoa : Send confirmation back
     deactivate StudentDoa
     StudentController <- StudentService : Send confirmation back

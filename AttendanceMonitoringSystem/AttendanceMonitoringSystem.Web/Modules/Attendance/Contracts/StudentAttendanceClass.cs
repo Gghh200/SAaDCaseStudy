@@ -11,8 +11,8 @@ public class StudentAttendanceClass : IStudentAttendance
         _sessionDao = sessionDao;
     }
 
-    public async Task StudentAttendanceStudentAsync(string studentNumber, string code)
+    public async Task<bool> StudentAttendanceStudentAsync(string studentNumber, string code)
     {
-        await _sessionDao.StudentAttendanceStudentAsync(studentNumber, code);
+        return await _sessionDao.StudentAttendanceStudentAsync(studentNumber, code);
     }
 }

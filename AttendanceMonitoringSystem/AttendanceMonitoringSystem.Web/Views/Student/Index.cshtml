@@ -1,11 +1,11 @@
-@model PgrStudentManagement.Web.Modules.Students.Models.Student
+@model PgrStudentManagement.Adapters.Web.Student.Models.StudentAttendanceViewModel
 
 @{
     ViewData["Title"] =
         "Code";
 }
 
-<form asp-action="StudentAttendance"
+<form asp-action="Index"
       method="post">
     <input type="hidden"
            name="studentNumber"

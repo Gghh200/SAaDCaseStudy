@@ -1,0 +1,82 @@
+@startuml
+actor Staff
+boundary View
+control StaffController as "Staff Controller"
+control StaffService as "Staff Service"
+entity StaffDoa as "Staff Doa"
+
+Staff -> View : Select session
+View -> StaffController : ProcessName
+activate StaffController
+StaffController -> StaffService : ProcessName
+activate StaffService
+StaffService -> StaffDoa : ProcessName
+activate StaffDoa
+StaffDoa -> StaffDoa : Process Request
+
+alt Successfully Submitted
+    StaffService <- StaffDoa : Send session data back
+    deactivate StaffDoa
+    StaffController <- StaffService : Send session data back
+    deactivate StaffService
+    View <- StaffController : Send session data back
+    deactivate StaffController
+    Staff <- View : Display session data
+
+else Failed To Submit
+    StaffService <- StaffDoa : Send error back
+    StaffController <- StaffService : Send error back
+    View <- StaffController : Send error back
+    Staff <- View : Display error
+end
+
+Staff -> View : Select Student
+View -> StaffController : ProcessName
+activate StaffController
+StaffController -> StaffService : ProcessName
+activate StaffService
+StaffService -> StaffDoa : ProcessName
+activate StaffDoa
+StaffDoa -> StaffDoa : Process Request
+
+alt Successfully Submitted
+    StaffService <- StaffDoa : Send student data back
+    deactivate StaffDoa
+    StaffController <- StaffService : Send student data back
+    deactivate StaffService
+    View <- StaffController : Send student data back
+    deactivate StaffController
+    Staff <- View : Display student data
+
+else Failed To Submit
+    StaffService <- StaffDoa : Send error back
+    StaffController <- StaffService : Send error back
+    View <- StaffController : Send error back
+    Staff <- View : Display error
+end
+
+Staff -> View : Change Student Attendance
+View -> StaffController : ProcessName
+activate StaffController
+StaffController -> StaffService : ProcessName
+activate StaffService
+StaffService -> StaffDoa : ProcessName
+activate StaffDoa
+StaffDoa -> StaffDoa : Process Request
+
+alt Successfully Submitted
+    StaffService <- StaffDoa : Send confirmation back
+    deactivate StaffDoa
+    StaffController <- StaffService : Send confirmation back
+    deactivate StaffService
+    View <- StaffController : Send confirmation back
+    deactivate StaffController
+    Staff <- View : Display student data
+
+else Failed To Submit
+    StaffService <- StaffDoa : Send error back
+    StaffController <- StaffService : Send error back
+    View <- StaffController : Send error back
+    Staff <- View : Display error
+end
+@enduml
