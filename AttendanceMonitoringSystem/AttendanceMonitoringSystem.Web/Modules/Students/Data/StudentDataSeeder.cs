@@ -1,5 +1,5 @@
 using Microsoft.EntityFrameworkCore;
-
+using PgrStudentManagement.Web.Modules.Sessions.Models;
 using PgrStudentManagement.Web.Modules.Students.Models;
 
 namespace PgrStudentManagement.Web.Modules.Students.Data;
@@ -13,25 +13,33 @@ public static class StudentDataSeeder {
         Student studentOne = new Student {
             StudentNumber ="S100001",
             FirstName = "Alex",
-            LastName = "Morgan"
+            LastName = "Morgan",
+            Password = "123456",
+            Role = Roles.Student
         };
 
         Student studentTwo = new Student {
             StudentNumber ="S100002",
             FirstName = "Jim",
-            LastName = "Smith"
+            LastName = "Smith",
+            Password = "123456",
+            Role = Roles.Student
         };
 
         Student studentThree = new Student {
             StudentNumber ="S100003",
             FirstName = "Joe",
-            LastName = "Jones"
+            LastName = "Jones",
+            Password = "123456",
+            Role = Roles.Student
         };
 
         Student studentFour = new Student {
             StudentNumber ="S100004",
             FirstName = "Sam",
-            LastName = "Jackson"
+            LastName = "Jackson",
+            Password = "123456",
+            Role = Roles.Student
         };
 
         context.Students.AddRange(

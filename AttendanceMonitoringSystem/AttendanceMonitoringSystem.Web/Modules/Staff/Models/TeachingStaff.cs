@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using PgrStudentManagement.Web.Modules.Sessions.Models;
 
 namespace PgrStudentManagement.Web.Modules.Staff.Models;
 
@@ -19,6 +20,12 @@ public class TeachingStaff
     [Required]
     [MaxLength(100)]
     public string LastName { get; set; } = string.Empty;
+
+    [Required]
+    public string Password { get; set; } = string.Empty;
+
+    [Required]
+    public Roles Role { get; set; }
 
     public string FullName => $"{FirstName} {LastName}";
 }

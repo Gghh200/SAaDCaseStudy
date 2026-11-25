@@ -39,4 +39,9 @@ public class StudentService
     {
         await _studentAttendance.StudentAttendanceStudentAsync(studentNumber, code);
     }
+
+    public async Task<bool> Login(string studentNumber, string password)
+    {
+        return await _studentDao.Login(studentNumber, password);
+    }
 }

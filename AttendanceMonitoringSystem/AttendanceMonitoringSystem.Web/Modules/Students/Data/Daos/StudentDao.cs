@@ -41,4 +41,13 @@ public class StudentDao
                 student => student.StudentNumber == studentNumber,
                 cancellationToken);
     }
+
+    public async Task<bool> Login(string studentNumber, string password,
+        CancellationToken cancellationToken = default)
+    {
+        return await _context.Students
+            .AnyAsync(
+                student => student.StudentNumber == studentNumber && student.Password == password,
+                cancellationToken);
+    }
 }

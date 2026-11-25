@@ -1,5 +1,9 @@
+using System.Security.Claims;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using PgrStudentManagement.Adapters.Web.Student.Models;
 using PgrStudentManagement.Business.Security;
 using PgrStudentManagement.Web.Modules.Students.Models;
 using PgrStudentManagement.Web.Modules.Students.Services;
@@ -32,5 +36,81 @@ public class StudentController : Controller
 
         return RedirectToAction(
             nameof(Index));
+    }
+
+    [AllowAnonymous]
+    [HttpGet]
+    public IActionResult StudentLogin()
+    {
+        return View(new StudentLoginViewModel{});
+    }
+
+    [AllowAnonymous]
+    [HttpPost]
+    public async Task<IActionResult> StudentLogin(StudentLoginViewModel model)
+    {
+        if (!ModelState.IsValid)
+        {
+            return View(model);
+        }
+
+        var valid = await _studentService.Login(model.StudentNumber, model.Password);
+
+        if (!valid)
+        {
+            ModelState.AddModelError(
+                string.Empty,
+                "Invalid username or password.");
+
+            return View(model);
+        }
+
+        Student? student = await _studentService.GetStudentAsync(model.StudentNumber);
+
+        if(student == null)
+        {
+            ModelState.AddModelError(
+                string.Empty,
+                "Invalid username or password.");
+            return View(model);
+        }
+
+        var claims = new List<Claim>
+        {
+            new(
+                ClaimTypes.Role,
+                student.Role.ToString())
+        };
+
+        var identity = new ClaimsIdentity(
+            claims,
+            CookieAuthenticationDefaults.AuthenticationScheme);
+
+        var principal = new ClaimsPrincipal(identity);
+
+        await HttpContext.SignInAsync(
+            CookieAuthenticationDefaults.AuthenticationScheme,
+            principal);
+
+        return RedirectToAction(nameof(Index),
+            new { model.StudentNumber });
+    }
+
+    [Authorize]
+    [HttpPost("logout")]
+    public async Task<IActionResult> Logout()
+    {
+        await HttpContext.SignOutAsync(
+            CookieAuthenticationDefaults.AuthenticationScheme);
+
+        return RedirectToAction(
+            "Index");
+    }
+
+    [AllowAnonymous]
+    [HttpGet("access-denied")]
+    public IActionResult AccessDenied()
+    {
+        return View();
     }
 }

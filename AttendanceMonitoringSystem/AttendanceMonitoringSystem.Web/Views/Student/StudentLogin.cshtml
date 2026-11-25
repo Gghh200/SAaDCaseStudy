@@ -1,0 +1,27 @@
+@model PgrStudentManagement.Adapters.Web.Student.Models.StudentLoginViewModel
+
+@{
+    ViewData["Title"] = "Sign in";
+}
+
+<h1>Sign in</h1>
+
+<form asp-controller="Student"
+      asp-action="StudentLogin"
+      method="post">
+    <div asp-validation-summary="ModelOnly"></div>
+
+    <div>
+        <label asp-for="StudentNumber"></label>
+        <input asp-for="StudentNumber" />
+        <span asp-validation-for="StudentNumber"></span>
+    </div>
+
+    <div>
+        <label asp-for="Password"></label>
+        <input asp-for="Password" />
+        <span asp-validation-for="Password"></span>
+    </div>
+
+    <button type="submit">Sign in</button>
+</form>

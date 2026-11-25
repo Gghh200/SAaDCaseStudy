@@ -1,4 +1,4 @@
-@model PgrStudentManagement.Adapters.Web.Authentication.Models.LoginViewModel
+@model PgrStudentManagement.Adapters.Web.Staff.Models.StaffLoginViewModel
 
 @{
     ViewData["Title"] = "Sign in";
@@ -6,17 +6,15 @@
 
 <h1>Sign in</h1>
 
-<form asp-controller="Account"
-      asp-action="Login"
+<form asp-controller="Staff"
+      asp-action="StaffLogin"
       method="post">
     <div asp-validation-summary="ModelOnly"></div>
 
-    <input asp-for="ReturnUrl" type="hidden" />
-
     <div>
-        <label asp-for="Username"></label>
-        <input asp-for="Username" />
-        <span asp-validation-for="Username"></span>
+        <label asp-for="StaffNumber"></label>
+        <input asp-for="StaffNumber" />
+        <span asp-validation-for="StaffNumber"></span>
     </div>
 
     <div>

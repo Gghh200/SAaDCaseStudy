@@ -41,4 +41,13 @@ public class StaffDao
                 Staff => Staff.StaffNumber == StaffNumber,
                 cancellationToken);
     }
+
+    public async Task<bool> Login(string staffNumber, string password,
+        CancellationToken cancellationToken = default)
+    {
+        return await _context.Staff
+            .AnyAsync(
+                staff => staff.StaffNumber == staffNumber && staff.Password == password,
+                cancellationToken);
+    }
 }

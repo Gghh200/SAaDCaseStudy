@@ -56,4 +56,9 @@ public class StaffService
     {
         return await _getStudentsForSession.GetStudentsForSessionAsync(sessionId);
     }
+    
+    public async Task<bool> Login(string studentNumber, string password)
+    {
+        return await _staffDao.Login(studentNumber, password);
+    }
 }

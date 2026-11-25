@@ -11,7 +11,6 @@ using PgrStaffManagement.Web.Modules.Staff.Data.Daos;
 using PgrStaffManagement.Web.Modules.Sessions.Data.Daos;
 using PgrStaffManagement.Web.Modules.Staffs.Data;
 using Microsoft.AspNetCore.Authentication.Cookies;
-using PgrStudentManagement.Adapters.Web.Authentication.Configuration;
 using PgrStudentManagement.Business.Security;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -42,7 +41,7 @@ builder.Services
 .AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
 .AddCookie(options =>
 {
-    options.LoginPath = "/account/login";
+    options.LoginPath = "/";
     options.AccessDeniedPath = "/account/access-denied";
 
     options.Cookie.Name = "PgrStudentManagement.Auth";
@@ -81,10 +80,6 @@ builder.Services.AddAuthorization(options =>
         policy => policy.RequireRole(
             AppRoles.Staff));
 });
-
-builder.Services.Configure<DemoAuthenticationOptions>(
-    builder.Configuration.GetSection(
-        DemoAuthenticationOptions.SectionName));
 
 var app = builder.Build();
 

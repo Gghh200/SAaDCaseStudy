@@ -1,8 +1,13 @@
+using System.Security.Claims;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using PgrStudentManagement.Adapters.Web.Staff.Models;
 using PgrStudentManagement.Business.Security;
 using PgrStudentManagement.Web.Modules.Attendance.Models;
 using PgrStudentManagement.Web.Modules.Sessions.Models;
+using PgrStudentManagement.Web.Modules.Staff.Models;
 using PgrStudentManagement.Web.Modules.Staff.Services;
 
 namespace PgrStudentManagement.Web.Modules.Staff.Controllers;
@@ -42,5 +47,81 @@ public class StaffController : Controller
         return RedirectToAction(
             nameof(Session),
             new { sessionId });
+    }
+
+    [AllowAnonymous]
+    [HttpGet]
+    public IActionResult StaffLogin()
+    {
+        return View(new StaffLoginViewModel{});
+    }
+
+    [AllowAnonymous]
+    [HttpPost]
+    public async Task<IActionResult> StaffLogin(StaffLoginViewModel model)
+    {
+        if (!ModelState.IsValid)
+        {
+            return View(model);
+        }
+
+        var valid = await _staffService.Login(model.StaffNumber, model.Password);
+
+        if (!valid)
+        {
+            ModelState.AddModelError(
+                string.Empty,
+                "Invalid username or password.");
+
+            return View(model);
+        }
+
+        TeachingStaff? staff = await _staffService.GetStaffAsync(model.StaffNumber);
+
+        if(staff == null)
+        {
+            ModelState.AddModelError(
+                string.Empty,
+                "Invalid username or password.");
+            return View(model);
+        }
+
+        var claims = new List<Claim>
+        {
+            new(
+                ClaimTypes.Role,
+                staff.Role.ToString())
+        };
+
+        var identity = new ClaimsIdentity(
+            claims,
+            CookieAuthenticationDefaults.AuthenticationScheme);
+
+        var principal = new ClaimsPrincipal(identity);
+
+        await HttpContext.SignInAsync(
+            CookieAuthenticationDefaults.AuthenticationScheme,
+            principal);
+
+        return RedirectToAction(nameof(Index),
+            new { model.StaffNumber });
+    }
+
+    [Authorize]
+    [HttpPost("logout")]
+    public async Task<IActionResult> Logout()
+    {
+        await HttpContext.SignOutAsync(
+            CookieAuthenticationDefaults.AuthenticationScheme);
+
+        return RedirectToAction(
+            "Index");
+    }
+
+    [AllowAnonymous]
+    [HttpGet("access-denied")]
+    public IActionResult AccessDenied()
+    {
+        return View();
     }
 }

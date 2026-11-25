@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using PgrStudentManagement.Web.Modules.Sessions.Models;
 using PgrStudentManagement.Web.Modules.Staff.Models;
 
 namespace PgrStaffManagement.Web.Modules.Staffs.Data;
@@ -13,28 +14,33 @@ public static class StaffDataSeeder {
             StaffNumber ="S100001",
             FirstName = "Alex",
             LastName = "Morgan",
-            Title = "Tutor"
+            Title = "Tutor",
+            Password = "123456",
+            Role = Roles.Staff
         };
 
         TeachingStaff StaffTwo = new TeachingStaff {
             StaffNumber ="S100002",
             FirstName = "Jim",
             LastName = "Smith",
-            Title = "Tutor"
+            Title = "Tutor",
+            Password = "123456"
         };
 
         TeachingStaff StaffThree = new TeachingStaff {
             StaffNumber ="S100003",
             FirstName = "Joe",
             LastName = "Jones",
-            Title = "Tutor"
+            Title = "Tutor",
+            Password = "123456"
         };
 
         TeachingStaff StaffFour = new TeachingStaff {
             StaffNumber ="S100004",
             FirstName = "Sam",
             LastName = "Jackson",
-            Title = "Tutor"
+            Title = "Tutor",
+            Password = "123456"
         };
 
         context.Staff.AddRange(
