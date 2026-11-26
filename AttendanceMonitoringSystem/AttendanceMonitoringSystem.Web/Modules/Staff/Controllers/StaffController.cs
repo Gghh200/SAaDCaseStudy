@@ -53,7 +53,7 @@ public class StaffController : Controller
     [Authorize(Policy = AppPolicies.StaffGet)]
     public async Task<IActionResult> Code(string sessionId)
     {
-        CodeViewModel code = new CodeViewModel { Code = await _staffService.GetCode(sessionId) };
+        CodeViewModel code = new CodeViewModel { Code = await _staffService.GetCode(sessionId) ?? "Code not found" };
 
         return View(code);
     }
