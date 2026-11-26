@@ -3,14 +3,14 @@ using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using PgrStudentManagement.Adapters.Web.Staff.Models;
-using PgrStudentManagement.Business.Security;
-using PgrStudentManagement.Web.Modules.Attendance.Models;
-using PgrStudentManagement.Web.Modules.Sessions.Models;
-using PgrStudentManagement.Web.Modules.Staff.Models;
-using PgrStudentManagement.Web.Modules.Staff.Services;
+using AttendanceMonitoringSystem.Adapters.Web.Staff.Models;
+using AttendanceMonitoringSystem.Business.Security;
+using AttendanceMonitoringSystem.Web.Modules.Attendance.Models;
+using AttendanceMonitoringSystem.Web.Modules.Sessions.Models;
+using AttendanceMonitoringSystem.Web.Modules.Staff.Models;
+using AttendanceMonitoringSystem.Web.Modules.Staff.Services;
 
-namespace PgrStudentManagement.Web.Modules.Staff.Controllers;
+namespace AttendanceMonitoringSystem.Web.Modules.Staff.Controllers;
 
 public class StaffController : Controller
 {

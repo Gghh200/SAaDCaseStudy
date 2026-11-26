@@ -1,4 +1,4 @@
-namespace PgrStudentManagement.Web.Modules.Students.Contracts;
+namespace AttendanceMonitoringSystem.Web.Modules.Students.Contracts;
 
 public record StudentSummary(
     string StudentNumber,

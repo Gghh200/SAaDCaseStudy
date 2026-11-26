@@ -1,4 +1,4 @@
-namespace PgrStudentManagement.Web.Models;
+namespace AttendanceMonitoringSystem.Web.Models;
 
 public class ErrorViewModel
 {

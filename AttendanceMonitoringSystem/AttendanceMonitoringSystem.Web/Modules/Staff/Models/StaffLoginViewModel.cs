@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace PgrStudentManagement.Adapters.Web.Staff.Models;
+namespace AttendanceMonitoringSystem.Adapters.Web.Staff.Models;
 
 public sealed class StaffLoginViewModel
 {

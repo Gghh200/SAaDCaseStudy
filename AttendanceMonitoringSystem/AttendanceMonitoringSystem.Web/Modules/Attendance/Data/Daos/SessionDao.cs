@@ -1,6 +1,6 @@
 using Microsoft.EntityFrameworkCore;
-using PgrStudentManagement.Web.Modules.Attendance.Models;
-using PgrStudentManagement.Web.Modules.Sessions.Models;
+using AttendanceMonitoringSystem.Web.Modules.Attendance.Models;
+using AttendanceMonitoringSystem.Web.Modules.Sessions.Models;
 namespace PgrStaffManagement.Web.Modules.Sessions.Data.Daos;
 
 public class SessionDao

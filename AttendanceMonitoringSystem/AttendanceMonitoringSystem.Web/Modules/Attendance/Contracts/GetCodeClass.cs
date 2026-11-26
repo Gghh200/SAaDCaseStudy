@@ -1,8 +1,8 @@
 using System.Text;
 using PgrStaffManagement.Web.Modules.Sessions.Data.Daos;
-using PgrStudentManagement.Web.Modules.Attendance.Models;
+using AttendanceMonitoringSystem.Web.Modules.Attendance.Models;
 
-namespace PgrStudentManagement.Web.Modules.Attendance.Contracts;
+namespace AttendanceMonitoringSystem.Web.Modules.Attendance.Contracts;
 
 public class GetCodeClass : IGetCode
 {

@@ -1,5 +1,5 @@
 using System.ComponentModel.DataAnnotations;
-namespace PgrStudentManagement.Web.Modules.Attendance.Models;
+namespace AttendanceMonitoringSystem.Web.Modules.Attendance.Models;
 
 public class StaffAssignment
 {

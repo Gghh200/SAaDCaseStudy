@@ -1,10 +1,10 @@
 using PgrStaffManagement.Web.Modules.Staff.Data.Daos;
-using PgrStudentManagement.Web.Modules.Attendance.Contracts;
-using PgrStudentManagement.Web.Modules.Attendance.Models;
-using PgrStudentManagement.Web.Modules.Sessions.Models;
-using PgrStudentManagement.Web.Modules.Staff.Models;
+using AttendanceMonitoringSystem.Web.Modules.Attendance.Contracts;
+using AttendanceMonitoringSystem.Web.Modules.Attendance.Models;
+using AttendanceMonitoringSystem.Web.Modules.Sessions.Models;
+using AttendanceMonitoringSystem.Web.Modules.Staff.Models;
 
-namespace PgrStudentManagement.Web.Modules.Staff.Services;
+namespace AttendanceMonitoringSystem.Web.Modules.Staff.Services;
 
 public class StaffService
 {

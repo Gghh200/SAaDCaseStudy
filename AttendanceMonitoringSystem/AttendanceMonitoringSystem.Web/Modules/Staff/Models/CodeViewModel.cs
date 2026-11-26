@@ -1,4 +1,4 @@
-namespace PgrStudentManagement.Web.Modules.Staff.Models;
+namespace AttendanceMonitoringSystem.Web.Modules.Staff.Models;
 
 public class CodeViewModel
 {

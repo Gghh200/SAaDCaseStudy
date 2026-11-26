@@ -1,4 +1,4 @@
-namespace PgrStudentManagement.Web.Modules.Staff.Contracts;
+namespace AttendanceMonitoringSystem.Web.Modules.Staff.Contracts;
 
 public interface IStaffLookup
 {

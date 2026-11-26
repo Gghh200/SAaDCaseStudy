@@ -3,45 +3,56 @@ actor Staff
 boundary View
 control StaffController as "Staff Controller"
 control StaffService as "Staff Service"
-entity StaffDoa as "Staff Doa"
+control AttendanceService as "Staff Service"
+entity SessionDoa as "Staff Doa"
 
 Staff -> View : Select session
-View -> StaffController : ProcessName
+View -> StaffController : Session(string sessionId)
 activate StaffController
-StaffController -> StaffService : ProcessName
+StaffController -> StaffService : GetStudentsForSessionAsync(string sessionId)
 activate StaffService
-StaffService -> StaffDoa : ProcessName
-activate StaffDoa
-StaffDoa -> StaffDoa : Process Request
+StaffService -> AttendanceService : GetStudentsForSessionAsync(string sessionId)
+activate AttendanceService
+AttendanceService -> SessionDoa : GetAssignmentsForStaffAsync(string staffNumber, CancellationToken cancellationToken = default)
+activate SessionDoa
+SessionDoa -> SessionDoa : Process Request
 
-alt Successfully Submitted
-    StaffService <- StaffDoa : Send session data back
-    deactivate StaffDoa
+alt Successfully Retrieved Data
+
+    AttendanceService <- SessionDoa : Send session data back
+    deactivate SessionDoa
     StaffController <- StaffService : Send session data back
+    deactivate AttendanceService
+    StaffService <- AttendanceService : Send session data back
     deactivate StaffService
     View <- StaffController : Send session data back
     deactivate StaffController
     Staff <- View : Display session data
 
-else Failed To Submit
-    StaffService <- StaffDoa : Send error back
+else Failed To Retrieve
+    AttendanceService <- SessionDoa : Send error back
+    StaffService <- AttendanceService : Send error back
     StaffController <- StaffService : Send error back
     View <- StaffController : Send error back
     Staff <- View : Display error
 end
 
-Staff -> View : Select Student
-View -> StaffController : ProcessName
+Staff -> View : Change Student Attendance
+View -> StaffController : StudentAttendanceStaff(string studentNumber, string sessionId, string staffNumber, Attended attendance)
 activate StaffController
-StaffController -> StaffService : ProcessName
+StaffController -> StaffService : StudentAttendanceStaffAsync(string studentNumber, string sessionId, string staffNumber, Attended attendance)
 activate StaffService
-StaffService -> StaffDoa : ProcessName
-activate StaffDoa
-StaffDoa -> StaffDoa : Process Request
+StaffService -> AttendanceService : LogStudentAttendanceStaffAsync(string studentNumber, string sessionId, string staffNumber, Attended attendance)
+activate AttendanceService
+AttendanceService -> SessionDoa : LogStudentAttendanceStaffAsync(string studentNumber, string sessionId, string staffNumber, Attended attendance, CancellationToken cancellationToken = default)
+activate SessionDoa
+SessionDoa -> SessionDoa : Process Request
 
-alt Successfully Submitted
-    StaffService <- StaffDoa : Send student data back
-    deactivate StaffDoa
+alt Successfully Retrieved Data
+    AttendanceService <- SessionDoa : Send student data back
+    deactivate SessionDoa
+    StaffService <- AttendanceService : Send student data back
+    deactivate AttendanceService
     StaffController <- StaffService : Send student data back
     deactivate StaffService
     View <- StaffController : Send student data back
@@ -49,32 +60,8 @@ alt Successfully Submitted
     Staff <- View : Display student data
 
 else Failed To Submit
-    StaffService <- StaffDoa : Send error back
-    StaffController <- StaffService : Send error back
-    View <- StaffController : Send error back
-    Staff <- View : Display error
-end
-
-Staff -> View : Change Student Attendance
-View -> StaffController : ProcessName
-activate StaffController
-StaffController -> StaffService : ProcessName
-activate StaffService
-StaffService -> StaffDoa : ProcessName
-activate StaffDoa
-StaffDoa -> StaffDoa : Process Request
-
-alt Successfully Submitted
-    StaffService <- StaffDoa : Send confirmation back
-    deactivate StaffDoa
-    StaffController <- StaffService : Send confirmation back
-    deactivate StaffService
-    View <- StaffController : Send confirmation back
-    deactivate StaffController
-    Staff <- View : Display student data
-
-else Failed To Submit
-    StaffService <- StaffDoa : Send error back
+    AttendanceService <- SessionDoa : Send error back
+    StaffService <- AttendanceService : Send error back
     StaffController <- StaffService : Send error back
     View <- StaffController : Send error back
     Staff <- View : Display error

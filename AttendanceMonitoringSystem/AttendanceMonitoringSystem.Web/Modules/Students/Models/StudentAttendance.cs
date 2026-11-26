@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace PgrStudentManagement.Adapters.Web.Student.Models;
+namespace AttendanceMonitoringSystem.Adapters.Web.Student.Models;
 
 public sealed class StudentAttendanceViewModel
 {

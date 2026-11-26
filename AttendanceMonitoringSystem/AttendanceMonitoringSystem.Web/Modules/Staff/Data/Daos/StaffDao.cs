@@ -1,5 +1,5 @@
 using Microsoft.EntityFrameworkCore;
-using PgrStudentManagement.Web.Modules.Staff.Models;
+using AttendanceMonitoringSystem.Web.Modules.Staff.Models;
 
 namespace PgrStaffManagement.Web.Modules.Staff.Data.Daos;
 

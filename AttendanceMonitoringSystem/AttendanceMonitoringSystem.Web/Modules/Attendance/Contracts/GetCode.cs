@@ -1,4 +1,4 @@
-namespace PgrStudentManagement.Web.Modules.Attendance.Contracts;
+namespace AttendanceMonitoringSystem.Web.Modules.Attendance.Contracts;
 
 public record GetCode(
     string Code

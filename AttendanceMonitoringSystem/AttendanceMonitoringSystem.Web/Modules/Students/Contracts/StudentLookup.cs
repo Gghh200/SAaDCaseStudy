@@ -1,6 +1,6 @@
-using PgrStudentManagement.Web.Modules.Students.Data.Daos;
+using AttendanceMonitoringSystem.Web.Modules.Students.Data.Daos;
 
-namespace PgrStudentManagement.Web.Modules.Students.Contracts;
+namespace AttendanceMonitoringSystem.Web.Modules.Students.Contracts;
 
 public class StudentLookup : IStudentLookup
 {

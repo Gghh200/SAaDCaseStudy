@@ -3,12 +3,12 @@ using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using PgrStudentManagement.Adapters.Web.Student.Models;
-using PgrStudentManagement.Business.Security;
-using PgrStudentManagement.Web.Modules.Students.Models;
-using PgrStudentManagement.Web.Modules.Students.Services;
+using AttendanceMonitoringSystem.Adapters.Web.Student.Models;
+using AttendanceMonitoringSystem.Business.Security;
+using AttendanceMonitoringSystem.Web.Modules.Students.Models;
+using AttendanceMonitoringSystem.Web.Modules.Students.Services;
 
-namespace PgrStudentManagement.Web.Modules.Students.Controllers;
+namespace AttendanceMonitoringSystem.Web.Modules.Students.Controllers;
 
 public class StudentController : Controller
 {

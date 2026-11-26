@@ -1,17 +1,17 @@
-using PgrStudentManagement.Web.Modules.Students.Contracts;
-using PgrStudentManagement.Web.Modules.Students.Data;
-using PgrStudentManagement.Web.Modules.Students.Services;
-using PgrStudentManagement.Web.Modules.Staff.Services;
-using PgrStudentManagement.Web.Modules.Staff.Contracts;
-using PgrStudentManagement.Web.Modules.Attendance.Contracts;
-using PgrStudentManagement.Web.Modules.Attendance.Services;
-using PgrStudentManagement.Web.Modules.Students.Data.Daos;
+using AttendanceMonitoringSystem.Web.Modules.Students.Contracts;
+using AttendanceMonitoringSystem.Web.Modules.Students.Data;
+using AttendanceMonitoringSystem.Web.Modules.Students.Services;
+using AttendanceMonitoringSystem.Web.Modules.Staff.Services;
+using AttendanceMonitoringSystem.Web.Modules.Staff.Contracts;
+using AttendanceMonitoringSystem.Web.Modules.Attendance.Contracts;
+using AttendanceMonitoringSystem.Web.Modules.Attendance.Services;
+using AttendanceMonitoringSystem.Web.Modules.Students.Data.Daos;
 using Microsoft.EntityFrameworkCore;
 using PgrStaffManagement.Web.Modules.Staff.Data.Daos;
 using PgrStaffManagement.Web.Modules.Sessions.Data.Daos;
 using PgrStaffManagement.Web.Modules.Staffs.Data;
 using Microsoft.AspNetCore.Authentication.Cookies;
-using PgrStudentManagement.Business.Security;
+using AttendanceMonitoringSystem.Business.Security;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -45,7 +45,7 @@ builder.Services
     options.LoginPath = "/";
     options.AccessDeniedPath = "/account/access-denied";
 
-    options.Cookie.Name = "PgrStudentManagement.Auth";
+    options.Cookie.Name = "AttendanceMonitoringSystem.Auth";
 
     options.Cookie.HttpOnly = true;
     options.Cookie.SameSite = SameSiteMode.Lax;

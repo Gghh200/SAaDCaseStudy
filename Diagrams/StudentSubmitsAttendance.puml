@@ -1,0 +1,39 @@
+@startuml
+actor Student
+boundary View
+control StudentController as "Student Controller"
+control StudentService as "Student Service"
+control AttendanceService as "Attendance Service"
+entity SessionDoa as "Session Doa"
+
+Student -> View : Enters Code
+View -> StudentController : Index(string studentId)
+activate StudentController
+StudentController -> StudentService : StudentAttendance(string studentNumber, string code)
+activate StudentService
+StudentService -> AttendanceService : StudentAttendanceStudentAsync(string studentNumber, string code)
+activate AttendanceService
+AttendanceService -> SessionDoa : StudentAttendanceStudentAsync(string studentNumber, string code, CancellationToken cancellationToken = default)
+activate SessionDoa
+SessionDoa -> SessionDoa : Check code is correct
+
+alt Successfully Submitted
+    SessionDoa -> SessionDoa : Update attendance
+    AttendanceService <- SessionDoa : Send confirmation back
+    deactivate SessionDoa
+    StudentService <- AttendanceService : Send confirmation back
+    deactivate AttendanceService
+    StudentController <- StudentService : Send confirmation back
+    deactivate StudentService
+    View <- StudentController : Send confirmation back
+    deactivate StudentController
+    Student <- View : Display confirmation
+
+else Failed To Submit
+    AttendanceService <- SessionDoa : Send error back
+    StudentService <- AttendanceService : Send error back
+    StudentController <- StudentService : Send error back
+    View <- StudentController : Send error back
+    Student <- View : Display error
+end
+@enduml

@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
-using PgrStudentManagement.Web.Modules.Students.Models;
+using AttendanceMonitoringSystem.Web.Modules.Students.Models;
 
-namespace PgrStudentManagement.Web.Modules.Students.Data.Daos;
+namespace AttendanceMonitoringSystem.Web.Modules.Students.Data.Daos;
 
 public class StudentDao
 {

@@ -1,4 +1,4 @@
-namespace PgrStudentManagement.Business.Security;
+namespace AttendanceMonitoringSystem.Business.Security;
 
 public static class AppPolicies
 {

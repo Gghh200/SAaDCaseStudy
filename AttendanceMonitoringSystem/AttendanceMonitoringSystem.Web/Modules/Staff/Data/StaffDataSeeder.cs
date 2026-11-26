@@ -1,6 +1,6 @@
 using Microsoft.EntityFrameworkCore;
-using PgrStudentManagement.Web.Modules.Admin.Models;
-using PgrStudentManagement.Web.Modules.Staff.Models;
+using AttendanceMonitoringSystem.Web.Modules.Admin.Models;
+using AttendanceMonitoringSystem.Web.Modules.Staff.Models;
 
 namespace PgrStaffManagement.Web.Modules.Staffs.Data;
 

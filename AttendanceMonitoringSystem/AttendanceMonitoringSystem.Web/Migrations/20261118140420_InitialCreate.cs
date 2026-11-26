@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
-namespace PgrStudentManagement.Web.Migrations
+namespace AttendanceMonitoringSystem.Web.Migrations
 {
     /// <inheritdoc />
     public partial class InitialCreate : Migration

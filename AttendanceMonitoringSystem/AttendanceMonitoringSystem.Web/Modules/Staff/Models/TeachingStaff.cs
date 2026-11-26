@@ -1,8 +1,8 @@
 using System.ComponentModel.DataAnnotations;
-using PgrStudentManagement.Web.Modules.Admin.Models;
+using AttendanceMonitoringSystem.Web.Modules.Admin.Models;
 
 
-namespace PgrStudentManagement.Web.Modules.Staff.Models;
+namespace AttendanceMonitoringSystem.Web.Modules.Staff.Models;
 
 public class TeachingStaff
 {

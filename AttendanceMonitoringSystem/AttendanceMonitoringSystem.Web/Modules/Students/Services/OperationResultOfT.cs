@@ -1,4 +1,4 @@
-namespace PgrStudentManagement.Web.Modules.Students.Services;
+namespace AttendanceMonitoringSystem.Web.Modules.Students.Services;
 
 public class OperationResult<T>
 {

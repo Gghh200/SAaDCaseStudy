@@ -1,8 +1,8 @@
-using PgrStudentManagement.Web.Modules.Students.Models;
-using PgrStudentManagement.Web.Modules.Attendance.Contracts;
-using PgrStudentManagement.Web.Modules.Students.Data.Daos;
+using AttendanceMonitoringSystem.Web.Modules.Students.Models;
+using AttendanceMonitoringSystem.Web.Modules.Attendance.Contracts;
+using AttendanceMonitoringSystem.Web.Modules.Students.Data.Daos;
 
-namespace PgrStudentManagement.Web.Modules.Students.Services;
+namespace AttendanceMonitoringSystem.Web.Modules.Students.Services;
 
 public class StudentService 
 {

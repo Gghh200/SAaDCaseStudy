@@ -8,7 +8,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 
 #nullable disable
 
-namespace PgrStudentManagement.Web.Migrations
+namespace AttendanceMonitoringSystem.Web.Migrations
 {
     [DbContext(typeof(StudentManagementDbContext))]
     [Migration("20261118140420_InitialCreate")]
@@ -24,7 +24,7 @@ namespace PgrStudentManagement.Web.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("PgrStudentManagement.Web.Modules.Attendance.Models.Session", b =>
+            modelBuilder.Entity("AttendanceMonitoringSystem.Web.Modules.Attendance.Models.Session", b =>
                 {
                     b.Property<string>("SessionId")
                         .HasMaxLength(20)
@@ -47,7 +47,7 @@ namespace PgrStudentManagement.Web.Migrations
                     b.ToTable("Sessions", (string)null);
                 });
 
-            modelBuilder.Entity("PgrStudentManagement.Web.Modules.Attendance.Models.StaffAssignment", b =>
+            modelBuilder.Entity("AttendanceMonitoringSystem.Web.Modules.Attendance.Models.StaffAssignment", b =>
                 {
                     b.Property<string>("SessionId")
                         .HasColumnType("character varying(20)");
@@ -72,7 +72,7 @@ namespace PgrStudentManagement.Web.Migrations
                     b.ToTable("StaffAssignments", (string)null);
                 });
 
-            modelBuilder.Entity("PgrStudentManagement.Web.Modules.Attendance.Models.StudentAssignment", b =>
+            modelBuilder.Entity("AttendanceMonitoringSystem.Web.Modules.Attendance.Models.StudentAssignment", b =>
                 {
                     b.Property<string>("SessionId")
                         .HasColumnType("character varying(20)");
@@ -99,7 +99,7 @@ namespace PgrStudentManagement.Web.Migrations
                     b.ToTable("StudentAssignments", (string)null);
                 });
 
-            modelBuilder.Entity("PgrStudentManagement.Web.Modules.Staff.Models.TeachingStaff", b =>
+            modelBuilder.Entity("AttendanceMonitoringSystem.Web.Modules.Staff.Models.TeachingStaff", b =>
                 {
                     b.Property<string>("StaffNumber")
                         .HasMaxLength(20)
@@ -125,7 +125,7 @@ namespace PgrStudentManagement.Web.Migrations
                     b.ToTable("Staff");
                 });
 
-            modelBuilder.Entity("PgrStudentManagement.Web.Modules.Students.Models.Student", b =>
+            modelBuilder.Entity("AttendanceMonitoringSystem.Web.Modules.Students.Models.Student", b =>
                 {
                     b.Property<string>("StudentNumber")
                         .HasMaxLength(20)
@@ -146,30 +146,30 @@ namespace PgrStudentManagement.Web.Migrations
                     b.ToTable("Students", (string)null);
                 });
 
-            modelBuilder.Entity("PgrStudentManagement.Web.Modules.Attendance.Models.StaffAssignment", b =>
+            modelBuilder.Entity("AttendanceMonitoringSystem.Web.Modules.Attendance.Models.StaffAssignment", b =>
                 {
-                    b.HasOne("PgrStudentManagement.Web.Modules.Attendance.Models.Session", null)
+                    b.HasOne("AttendanceMonitoringSystem.Web.Modules.Attendance.Models.Session", null)
                         .WithMany()
                         .HasForeignKey("SessionId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("PgrStudentManagement.Web.Modules.Staff.Models.TeachingStaff", null)
+                    b.HasOne("AttendanceMonitoringSystem.Web.Modules.Staff.Models.TeachingStaff", null)
                         .WithMany()
                         .HasForeignKey("StaffNumber")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("PgrStudentManagement.Web.Modules.Attendance.Models.StudentAssignment", b =>
+            modelBuilder.Entity("AttendanceMonitoringSystem.Web.Modules.Attendance.Models.StudentAssignment", b =>
                 {
-                    b.HasOne("PgrStudentManagement.Web.Modules.Attendance.Models.Session", null)
+                    b.HasOne("AttendanceMonitoringSystem.Web.Modules.Attendance.Models.Session", null)
                         .WithMany()
                         .HasForeignKey("SessionId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("PgrStudentManagement.Web.Modules.Students.Models.Student", null)
+                    b.HasOne("AttendanceMonitoringSystem.Web.Modules.Students.Models.Student", null)
                         .WithMany()
                         .HasForeignKey("StudentNumber")
                         .OnDelete(DeleteBehavior.Restrict)

@@ -1,7 +1,7 @@
 using System.ComponentModel.DataAnnotations;
-using PgrStudentManagement.Web.Modules.Admin.Models;
+using AttendanceMonitoringSystem.Web.Modules.Admin.Models;
 
-namespace PgrStudentManagement.Web.Modules.Students.Models;
+namespace AttendanceMonitoringSystem.Web.Modules.Students.Models;
 
 public class Student
 {

@@ -1,7 +1,7 @@
 
 using PgrStaffManagement.Web.Modules.Staff.Data.Daos;
 
-namespace PgrStudentManagement.Web.Modules.Staff.Contracts;
+namespace AttendanceMonitoringSystem.Web.Modules.Staff.Contracts;
 
 public class StaffLookup : IStaffLookup
 {

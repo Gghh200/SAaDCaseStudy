@@ -2,7 +2,7 @@
 
 #nullable disable
 
-namespace PgrStudentManagement.Web.Migrations
+namespace AttendanceMonitoringSystem.Web.Migrations
 {
     /// <inheritdoc />
     public partial class InitialCreate2 : Migration

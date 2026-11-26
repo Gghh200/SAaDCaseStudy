@@ -1,6 +1,6 @@
 using PgrStaffManagement.Web.Modules.Sessions.Data.Daos;
 
-namespace PgrStudentManagement.Web.Modules.Attendance.Contracts;
+namespace AttendanceMonitoringSystem.Web.Modules.Attendance.Contracts;
 
 public class StudentAttendanceClass : IStudentAttendance
 {

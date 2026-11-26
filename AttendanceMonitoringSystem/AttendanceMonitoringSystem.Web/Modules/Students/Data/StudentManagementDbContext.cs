@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
-using PgrStudentManagement.Web.Modules.Attendance.Models;
-using PgrStudentManagement.Web.Modules.Staff.Models;
-using PgrStudentManagement.Web.Modules.Students.Models;
+using AttendanceMonitoringSystem.Web.Modules.Attendance.Models;
+using AttendanceMonitoringSystem.Web.Modules.Staff.Models;
+using AttendanceMonitoringSystem.Web.Modules.Students.Models;
 
 public class StudentManagementDbContext : DbContext {
     public StudentManagementDbContext ( 

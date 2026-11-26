@@ -1,8 +1,8 @@
 using Microsoft.EntityFrameworkCore;
-using PgrStudentManagement.Web.Modules.Admin.Models;
-using PgrStudentManagement.Web.Modules.Students.Models;
+using AttendanceMonitoringSystem.Web.Modules.Admin.Models;
+using AttendanceMonitoringSystem.Web.Modules.Students.Models;
 
-namespace PgrStudentManagement.Web.Modules.Students.Data;
+namespace AttendanceMonitoringSystem.Web.Modules.Students.Data;
 
 public static class StudentDataSeeder {
     public static async Task SeedAsync (StudentManagementDbContext context) {

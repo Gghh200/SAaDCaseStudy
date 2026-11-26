@@ -1,4 +1,4 @@
-namespace PgrStudentManagement.Web.Modules.Admin.Models;
+namespace AttendanceMonitoringSystem.Web.Modules.Admin.Models;
 
 public enum Roles
 {

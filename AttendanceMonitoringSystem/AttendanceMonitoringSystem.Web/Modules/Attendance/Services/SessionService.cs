@@ -1,10 +1,10 @@
 using PgrStaffManagement.Web.Modules.Sessions.Data.Daos;
-using PgrStudentManagement.Web.Modules.Attendance.Models;
-using PgrStudentManagement.Web.Modules.Sessions.Models;
-using PgrStudentManagement.Web.Modules.Staff.Contracts;
-using PgrStudentManagement.Web.Modules.Students.Contracts;
+using AttendanceMonitoringSystem.Web.Modules.Attendance.Models;
+using AttendanceMonitoringSystem.Web.Modules.Sessions.Models;
+using AttendanceMonitoringSystem.Web.Modules.Staff.Contracts;
+using AttendanceMonitoringSystem.Web.Modules.Students.Contracts;
 
-namespace PgrStudentManagement.Web.Modules.Attendance.Services;
+namespace AttendanceMonitoringSystem.Web.Modules.Attendance.Services;
 
 public class SessionService
 {

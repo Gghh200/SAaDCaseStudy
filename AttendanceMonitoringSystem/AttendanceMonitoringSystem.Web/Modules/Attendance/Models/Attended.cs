@@ -1,4 +1,4 @@
-namespace PgrStudentManagement.Web.Modules.Sessions.Models;
+namespace AttendanceMonitoringSystem.Web.Modules.Sessions.Models;
 
 public enum Attended
 {
