@@ -1,5 +1,5 @@
 using System.ComponentModel.DataAnnotations;
-using PgrStudentManagement.Web.Modules.Sessions.Models;
+using PgrStudentManagement.Web.Modules.Admin.Models;
 
 namespace PgrStudentManagement.Web.Modules.Students.Models;
 

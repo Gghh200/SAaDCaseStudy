@@ -28,6 +28,7 @@ builder.Services.AddDbContext<StudentManagementDbContext>(options => options.Use
 builder.Services.AddScoped<StaffService>();
 builder.Services.AddScoped<StaffDao>();
 builder.Services.AddScoped<IStaffLookup, StaffLookup>();
+builder.Services.AddScoped<IGetCode, GetCodeClass>();
 
 
 builder.Services.AddScoped<SessionService>();

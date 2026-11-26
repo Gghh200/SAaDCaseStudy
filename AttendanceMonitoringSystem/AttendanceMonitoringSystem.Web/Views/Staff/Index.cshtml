@@ -5,6 +5,7 @@
                 <th>Title</th>
                 <th>Time</th>
                 <th>Select</th>
+                <th>Code</th>
             </tr>
         </thead>
         <tbody>
@@ -17,6 +18,12 @@
                     <a asp-controller="Staff" asp-action="Session"
                        asp-route-sessionId="@assignment.SessionId">
                         Select
+                    </a>
+                </td>
+                <td>
+                    <a asp-controller="Staff" asp-action="Code"
+                       asp-route-sessionId="@assignment.SessionId">
+                        Show Code
                     </a>
                 </td>
             </tr>

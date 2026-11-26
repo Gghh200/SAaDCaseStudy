@@ -1,5 +1,5 @@
 using Microsoft.EntityFrameworkCore;
-using PgrStudentManagement.Web.Modules.Sessions.Models;
+using PgrStudentManagement.Web.Modules.Admin.Models;
 using PgrStudentManagement.Web.Modules.Staff.Models;
 
 namespace PgrStaffManagement.Web.Modules.Staffs.Data;

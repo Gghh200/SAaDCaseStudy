@@ -92,4 +92,13 @@ public class SessionDao
 
         await _context.SaveChangesAsync(cancellationToken);
     }
+
+    public async Task<string?> GetCode(string SessionId, CancellationToken cancellationToken = default)
+    {
+        return (await _context.Sessions
+            .AsNoTracking()
+            .FirstOrDefaultAsync(
+                Session => Session.SessionId == SessionId,
+                cancellationToken))?.Code;
+    }
 }

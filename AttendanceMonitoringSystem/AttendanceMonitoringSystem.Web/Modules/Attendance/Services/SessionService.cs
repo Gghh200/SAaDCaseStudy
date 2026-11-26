@@ -67,4 +67,9 @@ public class SessionService
 
         return false;
     }
+
+    public async Task<string?> GetCode(string sessionId)
+    {
+        return await _sessionDao.GetCode(sessionId);
+    }
 }

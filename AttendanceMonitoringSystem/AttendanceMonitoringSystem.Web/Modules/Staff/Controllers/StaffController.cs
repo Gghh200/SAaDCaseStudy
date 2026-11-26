@@ -49,6 +49,15 @@ public class StaffController : Controller
             new { sessionId });
     }
 
+    [HttpGet]
+    [Authorize(Policy = AppPolicies.StaffGet)]
+    public async Task<IActionResult> Code(string sessionId)
+    {
+        CodeViewModel code = new CodeViewModel { Code = await _staffService.GetCode(sessionId) };
+
+        return View(code);
+    }
+
     [AllowAnonymous]
     [HttpGet]
     public IActionResult StaffLogin()

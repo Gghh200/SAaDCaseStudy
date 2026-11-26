@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
-namespace PgrStudentManagement.Adapters.Web.Authentication.Controllers;
+namespace PgrStudentManagement.Adapters.Web.Modules.Admin.Controllers;
 
 [Route("account")]
 public sealed class AccountController : Controller

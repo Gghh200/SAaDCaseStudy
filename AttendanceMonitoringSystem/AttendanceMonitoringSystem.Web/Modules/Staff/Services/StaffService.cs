@@ -11,15 +11,17 @@ public class StaffService
     private readonly IStudentAttendanceStaff _studentAttendanceStaff;
     private readonly IGetAssignments _getAssignments;
     private readonly IGetStudentsForSession _getStudentsForSession;
+    private readonly IGetCode _getGetCode;
     private readonly StaffDao _staffDao;
 
     public StaffService(
-        IStudentAttendanceStaff studentAttendanceStaff, IGetAssignments getAssignments, IGetStudentsForSession getStudentsForSession, StaffDao staffDao)
+        IStudentAttendanceStaff studentAttendanceStaff, IGetAssignments getAssignments, IGetStudentsForSession getStudentsForSession, StaffDao staffDao, IGetCode getCode)
     {
         _studentAttendanceStaff = studentAttendanceStaff;
         _getAssignments = getAssignments;
         _getStudentsForSession = getStudentsForSession;
         _staffDao = staffDao;
+        _getGetCode = getCode;
     }
 
     public async Task<IReadOnlyList<TeachingStaff>> GetStaffMultiple(CancellationToken cancellationToken = default)
@@ -60,5 +62,10 @@ public class StaffService
     public async Task<bool> Login(string studentNumber, string password)
     {
         return await _staffDao.Login(studentNumber, password);
+    }
+
+    public async Task<string?> GetCode(string sessionId)
+    {
+        return await _getGetCode.GetCode(sessionId);
     }
 }
