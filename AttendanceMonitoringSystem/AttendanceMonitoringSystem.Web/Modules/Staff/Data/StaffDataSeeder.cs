@@ -15,8 +15,9 @@ public static class StaffDataSeeder {
             FirstName = "Alex",
             LastName = "Morgan",
             Title = "Tutor",
-            Password = "123456",
-            Role = Roles.Staff
+            Password = "P5qH9SeUTdydjv1vjKqG1/Kc5XgUvP8HOS0NThoEf5s=",
+            Role = Roles.Staff,
+            Salt = "afser"
         };
 
         TeachingStaff StaffTwo = new TeachingStaff {
@@ -24,7 +25,9 @@ public static class StaffDataSeeder {
             FirstName = "Jim",
             LastName = "Smith",
             Title = "Tutor",
-            Password = "123456"
+            Password = "P5qH9SeUTdydjv1vjKqG1/Kc5XgUvP8HOS0NThoEf5s=",
+            Role = Roles.Staff,
+            Salt = "afser"
         };
 
         TeachingStaff StaffThree = new TeachingStaff {
@@ -32,7 +35,9 @@ public static class StaffDataSeeder {
             FirstName = "Joe",
             LastName = "Jones",
             Title = "Tutor",
-            Password = "123456"
+            Password = "P5qH9SeUTdydjv1vjKqG1/Kc5XgUvP8HOS0NThoEf5s=",
+            Role = Roles.Staff,
+            Salt = "afser"
         };
 
         TeachingStaff StaffFour = new TeachingStaff {
@@ -40,7 +45,9 @@ public static class StaffDataSeeder {
             FirstName = "Sam",
             LastName = "Jackson",
             Title = "Tutor",
-            Password = "123456"
+            Password = "P5qH9SeUTdydjv1vjKqG1/Kc5XgUvP8HOS0NThoEf5s=",
+            Role = Roles.Staff,
+            Salt = "afser"
         };
 
         context.Staff.AddRange(

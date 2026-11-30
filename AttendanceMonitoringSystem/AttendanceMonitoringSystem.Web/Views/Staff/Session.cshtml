@@ -16,8 +16,7 @@
             <tr>
                 <form asp-controller="Staff" method="post" asp-action="StudentAttendanceStaff"
                     asp-route-studentNumber="@assignment.StudentNumber"
-                    asp-route-sessionId="@assignment.SessionId"
-                    asp-route-staffNumber="S100001">
+                    asp-route-sessionId="@assignment.SessionId">
                 <td>@assignment.StudentNumber</td>
                 <td>@assignment.Attended</td>
                 <td>

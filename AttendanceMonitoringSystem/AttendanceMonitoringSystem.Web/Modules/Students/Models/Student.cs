@@ -22,6 +22,9 @@ public class Student
 
     [Required]
     public Roles Role { get; set; }
+    
+    [Required]
+    public string Salt { get; set; } = string.Empty;
 
     public string FullName => $"{FirstName} {LastName}";
 }

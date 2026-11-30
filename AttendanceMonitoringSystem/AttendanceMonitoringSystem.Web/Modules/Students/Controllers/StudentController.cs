@@ -21,10 +21,8 @@ public class StudentController : Controller
 
     [Authorize(Policy = AppPolicies.StudentsGet)]
     [HttpGet]
-    public async Task<IActionResult> Index(string studentNumber)
+    public async Task<IActionResult> Index()
     {
-        var students = await _studentService.GetStudentAsync(studentNumber);
-
         return View(new StudentAttendanceViewModel{});
     }
 
@@ -32,7 +30,7 @@ public class StudentController : Controller
     [HttpPost]
     public async Task<IActionResult> Index(StudentAttendanceViewModel model)
     {
-        var valid = await _studentService.StudentAttendance(model.StudentNumber, model.Code);
+        var valid = await _studentService.StudentAttendance(User.FindFirstValue(ClaimTypes.NameIdentifier) ?? "", model.Code);
 
         if (!valid)
         {
@@ -85,9 +83,11 @@ public class StudentController : Controller
 
         var claims = new List<Claim>
         {
-            new(
-                ClaimTypes.Role,
-                student.Role.ToString())
+            new(ClaimTypes.Role,
+                student.Role.ToString()),
+
+            new(ClaimTypes.NameIdentifier,
+                student.StudentNumber)
         };
 
         var identity = new ClaimsIdentity(

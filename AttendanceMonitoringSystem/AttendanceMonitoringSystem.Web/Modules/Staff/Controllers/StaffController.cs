@@ -22,9 +22,9 @@ public class StaffController : Controller
     }
 
     [Authorize(Policy = AppPolicies.StaffGet)]
-    public async Task<IActionResult> Index(string staffNumber)
+    public async Task<IActionResult> Index()
     {
-        IReadOnlyList<StaffAssignment> staffAssignments = await _staffService.GetAssignmentsAsync(staffNumber);
+        IReadOnlyList<StaffAssignment> staffAssignments = await _staffService.GetAssignmentsAsync(User.FindFirstValue(ClaimTypes.NameIdentifier) ?? "");
 
         return View(staffAssignments);
     }
@@ -42,7 +42,7 @@ public class StaffController : Controller
     [Authorize(Policy = AppPolicies.StudentAttendanceStaff)]
     public async Task<IActionResult> StudentAttendanceStaff(string studentNumber, string sessionId, string staffNumber, Attended attendance)
     {
-        await _staffService.StudentAttendanceStaffAsync(studentNumber, sessionId, staffNumber, attendance);
+        await _staffService.StudentAttendanceStaffAsync(studentNumber, sessionId, User.FindFirstValue(ClaimTypes.NameIdentifier) ?? "", attendance);
 
         return RedirectToAction(
             nameof(Session),
@@ -97,9 +97,11 @@ public class StaffController : Controller
 
         var claims = new List<Claim>
         {
-            new(
-                ClaimTypes.Role,
-                staff.Role.ToString())
+            new(ClaimTypes.Role,
+                staff.Role.ToString()),
+            
+            new(ClaimTypes.NameIdentifier,
+                staff.StaffNumber)
         };
 
         var identity = new ClaimsIdentity(
