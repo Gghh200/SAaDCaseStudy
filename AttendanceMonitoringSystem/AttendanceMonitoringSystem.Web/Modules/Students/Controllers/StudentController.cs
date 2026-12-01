@@ -103,22 +103,4 @@ public class StudentController : Controller
         return RedirectToAction(nameof(Index),
             new { model.StudentNumber });
     }
-
-    [Authorize]
-    [HttpPost("logout")]
-    public async Task<IActionResult> Logout()
-    {
-        await HttpContext.SignOutAsync(
-            CookieAuthenticationDefaults.AuthenticationScheme);
-
-        return RedirectToAction(
-            "Index");
-    }
-
-    [AllowAnonymous]
-    [HttpGet("access-denied")]
-    public IActionResult AccessDenied()
-    {
-        return View();
-    }
 }

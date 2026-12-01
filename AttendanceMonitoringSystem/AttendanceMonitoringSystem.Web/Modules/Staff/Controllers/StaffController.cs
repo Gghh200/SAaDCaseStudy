@@ -40,7 +40,7 @@ public class StaffController : Controller
 
     [HttpPost]
     [Authorize(Policy = AppPolicies.StudentAttendanceStaff)]
-    public async Task<IActionResult> StudentAttendanceStaff(string studentNumber, string sessionId, string staffNumber, Attended attendance)
+    public async Task<IActionResult> StudentAttendanceStaff(string studentNumber, string sessionId, Attended attendance)
     {
         await _staffService.StudentAttendanceStaffAsync(studentNumber, sessionId, User.FindFirstValue(ClaimTypes.NameIdentifier) ?? "", attendance);
 
@@ -116,23 +116,5 @@ public class StaffController : Controller
 
         return RedirectToAction(nameof(Index),
             new { model.StaffNumber });
-    }
-
-    [Authorize]
-    [HttpPost("logout")]
-    public async Task<IActionResult> Logout()
-    {
-        await HttpContext.SignOutAsync(
-            CookieAuthenticationDefaults.AuthenticationScheme);
-
-        return RedirectToAction(
-            "Index");
-    }
-
-    [AllowAnonymous]
-    [HttpGet("access-denied")]
-    public IActionResult AccessDenied()
-    {
-        return View();
     }
 }

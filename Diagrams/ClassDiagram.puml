@@ -1,0 +1,117 @@
+@startuml
+package Controllers {
+    class AccountController {
+        Logout() : Task<IActionResult>
+        AccessDenied() : IActionResult
+    }
+
+    class StaffController {
+        Index(): Task<IActionResult>
+        Session(string sessionId) : Task<IActionResult>
+        StudentAttendanceStaff(string studentNumber, string sessionId, Attended attendance) : Task<IActionResult>
+        Code(string sessionId) : Task<IActionResult>
+        StaffLogin() : IActionResult
+        StaffLogin(StaffLoginViewModel model) : Task<IActionResult>
+    }
+
+     class StudentController {
+        Index(): Task<IActionResult>
+        Index(StudentAttendanceViewModel model) : Task<IActionResult>
+        StudentLogin() : IActionResult
+        StudentLogin(StudentLoginViewModel model) : Task<IActionResult>
+    }
+}
+
+package Models{
+    Package Admin{
+        enum Roles {
+            Student
+            Staff
+        }
+    }
+
+    package Student {
+        class Student{
+            StudentNumber : string
+            FirstName : string
+            LastName : string
+            Password : string
+            Role : Role
+            Salt : string
+        }
+
+        class StudentAttendanceViewModel {
+            Code : string
+        }
+
+        class StudentLoginViewModel{
+            StudentNumber : string
+            Password : string
+        }
+    }
+
+    package Staff {
+        class TeachingStaff{
+            StaffNumber : string
+            Title: string
+            FirstName : string
+            LastName : string
+            Password : string
+            Role : Role
+            Salt : string
+        }
+
+        class CodeViewModel {
+            Code : string
+        }
+
+        class StaffLoginViewModel{
+            StaffNumber : string
+            Password : string
+        }
+    }
+
+    package AttendanceManagementSystem {
+        enum Attendance {
+            Present
+            Absent
+            Authorized_Absence
+            Lat_eArrival
+            Left_Early
+            Not_Recorded
+        }
+
+        class Sessions {
+            SessionId : string
+            Time : DateTime
+            Code : string
+            Title : string
+        }
+
+        class StaffAssignment {
+            AssignmentId : string
+            SessionId : string
+            StaffNumber : string
+            Title : string
+            Time : DateTime
+        }
+
+        class StudentAssignment {
+            AssignmentId : string
+            SessionId : string
+            StudentNumber : string
+            Attended : string
+            UploadedBy : string?
+            UpdatedOn : DateTime?
+        }
+    }
+}
+
+package AttendanceManagementSystem as "Attendance Management System" {
+    class AccountController {
+        Logout() : Task<IActionResult>
+        AccessDenied() : IActionResult
+    }
+}
+
+@enduml

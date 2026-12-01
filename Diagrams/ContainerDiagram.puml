@@ -80,18 +80,7 @@ package System {
             ]
 
         }
-        rectangle DataAccessLayer [
-                <b> Data Access Layer
-                ---
-                Interfaces with the database
-            ]
     }
-
-    StudentsModule <..> AttendanceManagementModule :Sends and receives attendance data
-    TutorModule <..> AttendanceManagementModule :Sends and receives attendance data
-    AdministrativeModule <..> DataAccessLayer :Requests/Receives data
-    SupportModule <..> DataAccessLayer :Requests/Receives data
-    AttendanceManagementModule <..> DataAccessLayer :Requests/Receives data
 
 }
 
@@ -109,8 +98,13 @@ Database Database [
     Holds relevant data
 ]
 
+    StudentsModule <..> AttendanceManagementModule :Sends and receives attendance data
+    TutorModule <..> AttendanceManagementModule :Sends and receives attendance data
+    AdministrativeModule <..> Database :Requests/Receives data
+    SupportModule <..> Database :Requests/Receives data
+    AttendanceManagementModule <..> Database :Requests/Receives data
+
 ExternalSystems <. AttendanceMonitoringSystem :Retrieve data
-DataAccessLayer <..> Database :Reads/Writes data
 
 Administrator ..> AdministrativeModule :Maintain and creates users
 SupportModule .> GeneralUsers :Access support
