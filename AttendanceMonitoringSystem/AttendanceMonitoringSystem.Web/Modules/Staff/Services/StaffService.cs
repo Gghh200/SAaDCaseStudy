@@ -35,9 +35,7 @@ public class StaffService
             .ToList();
     }
 
-    public Task<TeachingStaff?> GetStaffAsync(
-        string studentNumber,
-        CancellationToken cancellationToken = default)
+    public Task<TeachingStaff?> GetStaffAsync(string studentNumber, CancellationToken cancellationToken = default)
     {
         return _staffDao.GetStaffAsync(
             studentNumber,

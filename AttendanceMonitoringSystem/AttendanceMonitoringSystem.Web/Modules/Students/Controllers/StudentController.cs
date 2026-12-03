@@ -84,7 +84,7 @@ public class StudentController : Controller
         var claims = new List<Claim>
         {
             new(ClaimTypes.Role,
-                student.Role.ToString()),
+                "Student"),
 
             new(ClaimTypes.NameIdentifier,
                 student.StudentNumber)

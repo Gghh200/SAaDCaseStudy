@@ -15,7 +15,6 @@ public static class StudentDataSeeder {
             FirstName = "Alex",
             LastName = "Morgan",
             Password = "P5qH9SeUTdydjv1vjKqG1/Kc5XgUvP8HOS0NThoEf5s=",
-            Role = Roles.Student,
             Salt = "afser"
         };
 
@@ -24,7 +23,6 @@ public static class StudentDataSeeder {
             FirstName = "Jim",
             LastName = "Smith",
             Password = "P5qH9SeUTdydjv1vjKqG1/Kc5XgUvP8HOS0NThoEf5s=",
-            Role = Roles.Student,
             Salt = "afser"
         };
 
@@ -33,7 +31,6 @@ public static class StudentDataSeeder {
             FirstName = "Joe",
             LastName = "Jones",
             Password = "P5qH9SeUTdydjv1vjKqG1/Kc5XgUvP8HOS0NThoEf5s=",
-            Role = Roles.Student,
             Salt = "afser"
         };
 
@@ -42,7 +39,6 @@ public static class StudentDataSeeder {
             FirstName = "Sam",
             LastName = "Jackson",
             Password = "P5qH9SeUTdydjv1vjKqG1/Kc5XgUvP8HOS0NThoEf5s=",
-            Role = Roles.Student,
             Salt = "afser"
         };
 

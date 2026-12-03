@@ -12,8 +12,7 @@ public class SessionDao
         _context = context;
     }
 
-        public async Task<IReadOnlyList<Session>> GetSessionsAsync(
-        CancellationToken cancellationToken = default)
+        public async Task<IReadOnlyList<Session>> GetSessionsAsync(CancellationToken cancellationToken = default)
     {
         return await _context.Sessions
             .AsNoTracking()
@@ -21,9 +20,7 @@ public class SessionDao
             .ToListAsync(cancellationToken);
     }
 
-    public async Task<Session?> GetSessionAsync(
-        string SessionId,
-        CancellationToken cancellationToken = default)
+    public async Task<Session?> GetSessionAsync(string SessionId, CancellationToken cancellationToken = default)
     {
         return await _context.Sessions
             .AsNoTracking()
@@ -32,9 +29,7 @@ public class SessionDao
                 cancellationToken);
     }
 
-    public async Task<bool> SessionIdExistsAsync(
-        string SessionId,
-        CancellationToken cancellationToken = default)
+    public async Task<bool> SessionIdExistsAsync(string SessionId, CancellationToken cancellationToken = default)
     {
         return await _context.Sessions
             .AnyAsync(

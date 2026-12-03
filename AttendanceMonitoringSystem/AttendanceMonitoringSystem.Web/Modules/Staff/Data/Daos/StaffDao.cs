@@ -14,8 +14,7 @@ public class StaffDao
         _context = context;
     }
 
-    public async Task<IReadOnlyList<TeachingStaff>> GetStaffMultipleAsync(
-        CancellationToken cancellationToken = default)
+    public async Task<IReadOnlyList<TeachingStaff>> GetStaffMultipleAsync(CancellationToken cancellationToken = default)
     {
         return await _context.Staff
             .AsNoTracking()
@@ -23,9 +22,7 @@ public class StaffDao
             .ToListAsync(cancellationToken);
     }
 
-    public async Task<TeachingStaff?> GetStaffAsync(
-        string StaffNumber,
-        CancellationToken cancellationToken = default)
+    public async Task<TeachingStaff?> GetStaffAsync(string StaffNumber, CancellationToken cancellationToken = default)
     {
         return await _context.Staff
             .AsNoTracking()
@@ -34,9 +31,7 @@ public class StaffDao
                 cancellationToken);
     }
 
-    public async Task<bool> StaffNumberExistsAsync(
-        string StaffNumber,
-        CancellationToken cancellationToken = default)
+    public async Task<bool> StaffNumberExistsAsync(string StaffNumber, CancellationToken cancellationToken = default)
     {
         return await _context.Staff
             .AnyAsync(
@@ -44,8 +39,7 @@ public class StaffDao
                 cancellationToken);
     }
 
-    public async Task<bool> Login(string staffNumber, string password,
-        CancellationToken cancellationToken = default)
+    public async Task<bool> Login(string staffNumber, string password, CancellationToken cancellationToken = default)
     {
         byte[] Salt = Encoding.UTF8.GetBytes((await _context.Staff
             .AsNoTracking()

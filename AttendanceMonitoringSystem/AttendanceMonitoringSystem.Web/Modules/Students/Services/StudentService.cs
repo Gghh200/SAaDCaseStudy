@@ -26,9 +26,7 @@ public class StudentService
             .ToList();
     }
 
-    public Task<Student?> GetStudentAsync(
-        string studentNumber,
-        CancellationToken cancellationToken = default)
+    public Task<Student?> GetStudentAsync(string studentNumber, CancellationToken cancellationToken = default)
     {
         return _studentDao.GetStudentAsync(
             studentNumber,

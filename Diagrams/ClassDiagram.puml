@@ -1,117 +1,318 @@
 @startuml
-package Controllers {
-    class AccountController {
-        Logout() : Task<IActionResult>
-        AccessDenied() : IActionResult
-    }
-
-    class StaffController {
-        Index(): Task<IActionResult>
-        Session(string sessionId) : Task<IActionResult>
-        StudentAttendanceStaff(string studentNumber, string sessionId, Attended attendance) : Task<IActionResult>
-        Code(string sessionId) : Task<IActionResult>
-        StaffLogin() : IActionResult
-        StaffLogin(StaffLoginViewModel model) : Task<IActionResult>
-    }
-
-     class StudentController {
-        Index(): Task<IActionResult>
-        Index(StudentAttendanceViewModel model) : Task<IActionResult>
-        StudentLogin() : IActionResult
-        StudentLogin(StudentLoginViewModel model) : Task<IActionResult>
-    }
-}
 
 package Models{
     Package Admin{
-        enum Roles {
-            Student
-            Staff
+        package Controllers {
+            class AccountController {
+                Logout() : Task<IActionResult>
+                AccessDenied() : IActionResult
+            }
         }
+
+        package Views {
+            class AccessDenied as "AccessDenied.cshtml"
+        }
+
+        AccountController --> AccessDenied :Returns
     }
 
     package Student {
-        class Student{
-            StudentNumber : string
-            FirstName : string
-            LastName : string
-            Password : string
-            Role : Role
-            Salt : string
+        package Contracts {
+            class StudentLookup {
+                GetStudentSummaryAsync(string studentNumber) : Task<StudentSummary?>
+            }
+
+            interface IStudentLookup {
+                GetStudentSummaryAsync(string studentNumber) : Task<StudentSummary?>
+            }
         }
 
-        class StudentAttendanceViewModel {
-            Code : string
+        
+
+        package Controllers {
+            class StudentController {
+                Index(): Task<IActionResult>
+                Index(StudentAttendanceViewModel model) : Task<IActionResult>
+                StudentLogin() : IActionResult
+                StudentLogin(StudentLoginViewModel model) : Task<IActionResult>
+            }
         }
 
-        class StudentLoginViewModel{
-            StudentNumber : string
-            Password : string
+        package Data {
+            class StudentDao {
+                GetStudentsAsync(CancellationToken cancellationToken = default) : Task<IReadOnlyList<Student>>
+                GetStudentAsync(string studentNumber, CancellationToken cancellationToken = default) : Task<Student?>
+                StudentNumberExistsAsync(string studentNumber, CancellationToken cancellationToken = default) : Task<bool>
+                Login(string studentNumber, string password, CancellationToken cancellationToken = default) : Task<bool>
+            }
         }
+
+        package Models {
+            class Student {
+                StudentNumber : string
+                FirstName : string
+                LastName : string
+                Password : string
+                Role : Role
+                Salt : string
+            }
+
+            class StudentAttendanceViewModel {
+                Code : string
+            }
+
+            class StudentLoginViewModel {
+                StudentNumber : string
+                Password : string
+            }
+
+            StudentDao --> Student :Retrieves
+        }
+
+        package Service {
+            class StudentService {
+                GetStudentsAsync(CancellationToken cancellationToken = default) : Task<IReadOnlyList<Student>>
+                GetStudentAsync(string studentNumber, CancellationToken cancellationToken = default) : Task<Student?>
+                StudentAttendance(string studentNumber, string code) : Task<bool>
+                Login(string studentNumber, string password) : Task<bool>
+            }
+        }
+
+        package Views {
+            class Index as "Index.cshtml"
+            class StudentLogin as "StudentLogin.cshtml"
+        }
+
+        StudentController --> StudentService :Uses
+
+        StudentService --> StudentDao :Uses
+
+        StudentService --> StudentLookup :Creates
+        StudentService --> IStudentLookup
+        StudentService --> StudentAttendanceViewModel :Returns
+        StudentService --> StudentLoginViewModel :Returns
+
+        StudentController --> Index :Returns
+        StudentController --> StudentLogin :Returns
     }
 
     package Staff {
-        class TeachingStaff{
-            StaffNumber : string
-            Title: string
-            FirstName : string
-            LastName : string
-            Password : string
-            Role : Role
-            Salt : string
+        package Contracts {
+            class StaffLookupClass {
+                GetStaffSummaryAsync(string staffNumber) : Task<StaffSummary?>
+            }
+
+            interface IStaffLookup {
+                GetStaffSummaryAsync(string staffNumber) : Task<StaffSummary?>
+            }
         }
 
-        class CodeViewModel {
-            Code : string
+        package Controllers {            
+            class StaffController {
+                Index(): Task<IActionResult>
+                Session(string sessionId) : Task<IActionResult>
+                StudentAttendanceStaff(string studentNumber, string sessionId, Attended attendance) : Task<IActionResult>
+                Code(string sessionId) : Task<IActionResult>
+                StaffLogin() : IActionResult
+                StaffLogin(StaffLoginViewModel model) : Task<IActionResult>
+            }
         }
 
-        class StaffLoginViewModel{
-            StaffNumber : string
-            Password : string
+        package Data {
+            class StaffDao{
+                GetStaffMultipleAsync(CancellationToken cancellationToken = default) : Task<IReadOnlyList<TeachingStaff>>
+                GetStaffAsync(string StaffNumber, CancellationToken cancellationToken = default) : Task<TeachingStaff?>
+                StaffNumberExistsAsync(string StaffNumber, CancellationToken cancellationToken = default) : Task<bool>
+                Login(string staffNumber, string password, CancellationToken cancellationToken = default) : Task<bool>
+            }
         }
+
+        package Models {
+            class TeachingStaff {
+                StaffNumber : string
+                Title: string
+                FirstName : string
+                LastName : string
+                Password : string
+                Role : Role
+                Salt : string
+            }
+
+            class CodeViewModel {
+                Code : string
+            }
+
+            class StaffLoginViewModel {
+                StaffNumber : string
+                Password : string
+            }
+
+            enum Roles {
+                Tutor
+            }
+        }
+
+        package Services {
+            class StaffService {
+                GetStaffMultiple(CancellationToken cancellationToken = default) : Task<IReadOnlyList<TeachingStaff>>
+                GetStaffAsync(string studentNumber, CancellationToken cancellationToken = default) : Task<TeachingStaff?>
+                StudentAttendanceStaffAsync(string studentNumber, string sessionId, string staffNumber, Attended attendance) : Task
+                GetAssignmentsAsync(string studentNumber) : Task<IReadOnlyList<StaffAssignment>>
+                GetStudentsForSessionAsync(string sessionId) : Task<IReadOnlyList<StudentAssignment>>
+                Login(string studentNumber, string password) : Task<bool>
+                GetCode(string sessionId) : Task<string?>
+            }
+        } 
+
+        package Views {
+            class Code as "Code.cshtml"
+            class Index as "Index.cshtml"
+            class Session as "Session.cshtml"
+            class StaffLogin as "StaffLogin.cshtml"
+
+            StaffController --> Index :Returns
+        }
+
+        StaffController --> StaffService :Uses
+
+        StaffService --> StaffDao :Uses
+
+        StaffService --> StaffLookupClass :Creates
+        StaffService --> IStaffLookup
+        StaffService --> CodeViewModel :Returns
+        StaffService --> StaffLoginViewModel :Returns
+
+        StaffController --> Code :Returns
+        StaffController --> Session :Returns
+        StaffController --> StaffLogin :Returns
+
+        StaffDao --> TeachingStaff :Retrieves
     }
 
     package AttendanceManagementSystem {
-        enum Attendance {
-            Present
-            Absent
-            Authorized_Absence
-            Lat_eArrival
-            Left_Early
-            Not_Recorded
+        package Contracts {
+            class GetAssignmentsClass {
+                GetAssignmentsForStaffAsync(string staffNumber) : Task<IReadOnlyList<StaffAssignment>>
+            }
+
+            interface IGetAssignments {
+                GetAssignmentsForStaffAsync(string staffNumber) : Task<IReadOnlyList<StaffAssignment>>
+            }
+
+            class GetCodeClass {
+                GetCode(string sessionId) : Task<string?>
+            }
+
+            interface IGetCode {
+                GetCode(string sessionId) : Task<string?>
+            }
+
+            class StudentAttendanceClass {
+                StudentAttendanceStudentAsync(string studentNumber, string code) : Task<bool>
+            }
+
+            interface IStudentAttendance {
+                StudentAttendanceStudentAsync(string studentNumber, string code) : Task<bool>
+            }
+
+            class StudentAttendanceStaffClass {
+                LogStudentAttendanceStaffAsync(string studentNumber, string sessionId, string staffNumber, Attended attendance) : Task
+            }
+
+            interface IStudentAttendanceStaff {
+                LogStudentAttendanceStaffAsync(string studentNumber, string sessionId, string staffNumber, Attended attendance) : Task
+            }
         }
 
-        class Sessions {
-            SessionId : string
-            Time : DateTime
-            Code : string
-            Title : string
+        package Data {
+            class SessionDao {
+                GetSessionsAsync(CancellationToken cancellationToken = default) : Task<IReadOnlyList<Session>>
+                GetSessionAsync(string SessionId, CancellationToken cancellationToken = default) : Task<Session?>
+                SessionIdExistsAsync(string SessionId, CancellationToken cancellationToken = default) : Task<bool>
+                GetStudentsForSessionAsync(string sessionId, CancellationToken cancellationToken = default) : Task<IReadOnlyList<StudentAssignment>>
+                GetAssignmentsForStaffAsync(string staffNumber, CancellationToken cancellationToken = default) : Task<IReadOnlyList<StaffAssignment>>
+                StudentAttendanceStudentAsync(string studentNumber, string code, CancellationToken cancellationToken = default) : Task<bool>
+                StudentAttendanceStaffAsync(string studentNumber, string sessionId, string staffNumber, Attended attendance, CancellationToken cancellationToken = default) : Task
+                GetCode(string SessionId, CancellationToken cancellationToken = default) : Task<string?>
+            }
         }
 
-        class StaffAssignment {
-            AssignmentId : string
-            SessionId : string
-            StaffNumber : string
-            Title : string
-            Time : DateTime
+        package Models { 
+            enum Attendance {
+                Present
+                Absent
+                Authorized_Absence
+                Lat_eArrival
+                Left_Early
+                Not_Recorded
+            }
+
+            class Sessions {
+                SessionId : string
+                Time : DateTime
+                Code : string
+                Title : string
+            }
+
+            class StaffAssignment {
+                AssignmentId : string
+                SessionId : string
+                StaffNumber : string
+                Title : string
+                Time : DateTime
+            }
+
+            class StudentAssignment {
+                AssignmentId : string
+                SessionId : string
+                StudentNumber : string
+                Attended : string
+                UploadedBy : string?
+                UpdatedOn : DateTime?
+            }
         }
 
-        class StudentAssignment {
-            AssignmentId : string
-            SessionId : string
-            StudentNumber : string
-            Attended : string
-            UploadedBy : string?
-            UpdatedOn : DateTime?
+        package Service {
+            class SessionService {
+                GetStaffAssignments(string staffNumber, CancellationToken cancellationToken = default) : Task<IReadOnlyList<StaffAssignment>>
+                GetStudentsForSession(string sessionId, CancellationToken cancellationToken = default) : Task<IReadOnlyList<StudentAssignment>>
+                LogStudentAttendanceStaff(string studentNumber, string sessionId, string staffNumber, Attended attendance) : Task<bool?>
+                LogStudentAttendanceStudent(string studentNumber, string code) : Task<bool>
+                GetCode(string sessionId) : Task<string?>
+            }
         }
+
+        SessionService --> SessionDao :Uses
+
+        SessionDao --> Sessions :Retrieves
+        SessionDao --> StaffAssignment :Retrieves
+        SessionDao --> StudentAssignment :Retrieves
+
+        SessionService --> GetAssignmentsClass :Creates
+        SessionService --> IGetAssignments
+        SessionService --> GetCodeClass :Creates
+        SessionService --> IGetCode
+        SessionService --> StudentAttendanceClass :Creates
+        SessionService --> IStudentAttendance
+        SessionService --> StudentAttendanceStaffClass :Creates
+        SessionService --> IStudentAttendanceStaff
     }
-}
 
-package AttendanceManagementSystem as "Attendance Management System" {
-    class AccountController {
-        Logout() : Task<IActionResult>
-        AccessDenied() : IActionResult
-    }
+        SessionService --> StaffLookupClass :Creates
+        SessionService --> IStaffLookup
+
+        SessionService --> StudentLookup :Creates
+        SessionService --> IStudentLookup
+
+        StaffService --> GetAssignmentsClass :Creates
+        StaffService --> IGetAssignments
+        StaffService --> GetCodeClass :Creates
+        StaffService --> IGetCode
+        StaffService --> StudentAttendanceStaffClass :Creates
+        StaffService --> IStudentAttendanceStaff
+
+        StudentService --> StudentAttendanceClass :Creates
+        StudentService --> IStudentAttendance
 }
 
 @enduml

@@ -69,17 +69,17 @@ builder.Services.AddAuthorization(options =>
     options.AddPolicy(
         AppPolicies.StaffGet,
         policy => policy.RequireRole(
-            AppRoles.Staff));
+            AppRoles.Tutor));
 
     options.AddPolicy(
         AppPolicies.StaffSession,
         policy => policy.RequireRole(
-            AppRoles.Staff));
+            AppRoles.Tutor));
 
     options.AddPolicy(
         AppPolicies.StudentAttendanceStaff,
         policy => policy.RequireRole(
-            AppRoles.Staff));
+            AppRoles.Tutor));
 });
 
 var app = builder.Build();

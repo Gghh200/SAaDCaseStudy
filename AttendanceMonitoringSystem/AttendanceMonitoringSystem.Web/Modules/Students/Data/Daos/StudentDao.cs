@@ -14,8 +14,7 @@ public class StudentDao
         _context = context;
     }
 
-    public async Task<IReadOnlyList<Student>> GetStudentsAsync(
-        CancellationToken cancellationToken = default)
+    public async Task<IReadOnlyList<Student>> GetStudentsAsync(CancellationToken cancellationToken = default)
     {
         return await _context.Students
             .AsNoTracking()
@@ -23,9 +22,7 @@ public class StudentDao
             .ToListAsync(cancellationToken);
     }
 
-    public async Task<Student?> GetStudentAsync(
-        string studentNumber,
-        CancellationToken cancellationToken = default)
+    public async Task<Student?> GetStudentAsync(string studentNumber, CancellationToken cancellationToken = default)
     {
         return await _context.Students
             .AsNoTracking()
@@ -34,9 +31,7 @@ public class StudentDao
                 cancellationToken);
     }
 
-    public async Task<bool> StudentNumberExistsAsync(
-        string studentNumber,
-        CancellationToken cancellationToken = default)
+    public async Task<bool> StudentNumberExistsAsync(string studentNumber, CancellationToken cancellationToken = default)
     {
         return await _context.Students
             .AnyAsync(
@@ -44,8 +39,7 @@ public class StudentDao
                 cancellationToken);
     }
 
-    public async Task<bool> Login(string studentNumber, string password,
-        CancellationToken cancellationToken = default)
+    public async Task<bool> Login(string studentNumber, string password, CancellationToken cancellationToken = default)
     {
 
         string Salt = (await _context.Students

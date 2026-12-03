@@ -19,9 +19,6 @@ public class Student
 
     [Required]
     public string Password { get; set; } = string.Empty;
-
-    [Required]
-    public Roles Role { get; set; }
     
     [Required]
     public string Salt { get; set; } = string.Empty;
