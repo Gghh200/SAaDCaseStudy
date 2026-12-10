@@ -38,14 +38,10 @@
                 </div>
                 @if (User.Identity?.IsAuthenticated == true)
                 {
-                    <span>
-                        Signed in as @User.FindFirst("NameIdentifier")?.Value
-                    </span>
-
                     <form asp-controller="Account"
                         asp-action="Logout"
                         method="post">
-                        <button type="submit">Sign out</button>
+                        <button type="submit" class="btn btn-primary">Sign out</button>
                     </form>
                 }
                 else
@@ -53,11 +49,11 @@
                     <a asp-controller="Student"
                     asp-action="StudentLogin"
                     style="margin-right: 10px;">
-                    <button type="submit">Student sign in</button>
+                    <button type="submit" class="btn btn-primary">Student Sign In</button>
                     </a>
                     <a asp-controller="Staff"
                     asp-action="StaffLogin">
-                    <button type="submit">Staff sign in</button>
+                    <button type="submit" class="btn btn-primary">Staff Sign In</button>
                     </a>
                 }
             </div>
@@ -69,7 +65,7 @@
         </main>
     </div>
 
-    <footer class="border-top footer text-muted">
+    <footer class="border-top footer text-muted" style="position:fixed; bottom:0px; width:100%; left:0px;">
         <div class="container">
             &copy; 2026 - AttendanceMonitoringSystem.Web - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
         </div>

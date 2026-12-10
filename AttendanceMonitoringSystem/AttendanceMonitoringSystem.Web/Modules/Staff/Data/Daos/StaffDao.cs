@@ -48,7 +48,8 @@ public class StaffDao
                 cancellationToken))?.Salt ?? "");
 
         byte[] hashed = SHA256.HashData(Encoding.UTF8.GetBytes(password + Salt));
-            
+
+        var test = Convert.ToBase64String(hashed);
         return await _context.Staff
             .AnyAsync(
                 staff => staff.StaffNumber == staffNumber && staff.Password == Convert.ToBase64String(hashed),

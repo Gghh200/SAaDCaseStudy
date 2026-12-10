@@ -41,7 +41,6 @@ public class StudentDao
 
     public async Task<bool> Login(string studentNumber, string password, CancellationToken cancellationToken = default)
     {
-
         string Salt = (await _context.Students
             .AsNoTracking()
             .FirstOrDefaultAsync(
@@ -50,6 +49,7 @@ public class StudentDao
 
         byte[] hashed = SHA256.HashData(Encoding.UTF8.GetBytes(password + Salt));
 
+        var test = Convert.ToBase64String(hashed);
         return await _context.Students
             .AnyAsync(
                 student => student.StudentNumber == studentNumber && student.Password == Convert.ToBase64String(hashed),

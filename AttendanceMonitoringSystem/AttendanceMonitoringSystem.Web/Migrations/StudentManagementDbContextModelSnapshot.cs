@@ -153,9 +153,6 @@ namespace AttendanceMonitoringSystem.Web.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<int>("Role")
-                        .HasColumnType("integer");
-
                     b.Property<string>("Salt")
                         .IsRequired()
                         .HasColumnType("text");

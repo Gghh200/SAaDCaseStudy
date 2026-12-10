@@ -15,7 +15,7 @@ public static class StaffDataSeeder {
             FirstName = "Alex",
             LastName = "Morgan",
             Title = "Tutor",
-            Password = "P5qH9SeUTdydjv1vjKqG1/Kc5XgUvP8HOS0NThoEf5s=",
+            Password = "gfZNa+Y4cllHefS13cksljblxHFGbOJuSoQ4CUjZ0RY=",
             Role = Roles.Tutor,
             Salt = "afser"
         };
@@ -25,7 +25,7 @@ public static class StaffDataSeeder {
             FirstName = "Jim",
             LastName = "Smith",
             Title = "Tutor",
-            Password = "P5qH9SeUTdydjv1vjKqG1/Kc5XgUvP8HOS0NThoEf5s=",
+            Password = "gfZNa+Y4cllHefS13cksljblxHFGbOJuSoQ4CUjZ0RY=",
             Role = Roles.Tutor,
             Salt = "afser"
         };
@@ -35,7 +35,7 @@ public static class StaffDataSeeder {
             FirstName = "Joe",
             LastName = "Jones",
             Title = "Tutor",
-            Password = "P5qH9SeUTdydjv1vjKqG1/Kc5XgUvP8HOS0NThoEf5s=",
+            Password = "gfZNa+Y4cllHefS13cksljblxHFGbOJuSoQ4CUjZ0RY=",
             Role = Roles.Tutor,
             Salt = "afser"
         };
@@ -45,7 +45,7 @@ public static class StaffDataSeeder {
             FirstName = "Sam",
             LastName = "Jackson",
             Title = "Tutor",
-            Password = "P5qH9SeUTdydjv1vjKqG1/Kc5XgUvP8HOS0NThoEf5s=",
+            Password = "gfZNa+Y4cllHefS13cksljblxHFGbOJuSoQ4CUjZ0RY=",
             Role = Roles.Tutor,
             Salt = "afser"
         };
