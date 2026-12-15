@@ -1,5 +1,5 @@
 @startuml
-actor Staff
+actor Tutor
 boundary View
 control StaffController as "Staff Controller"
 control StaffService as "Staff Service"

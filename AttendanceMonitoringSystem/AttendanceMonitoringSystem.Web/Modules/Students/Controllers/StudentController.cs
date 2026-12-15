@@ -26,6 +26,11 @@ public class StudentController : Controller
         return View(new StudentAttendanceViewModel{});
     }
 
+    public async Task<IActionResult> Success()
+    {
+        return View();
+    }
+
     [Authorize(Policy = AppPolicies.StudentAttendance)]
     [HttpPost]
     public async Task<IActionResult> Index(StudentAttendanceViewModel model)
@@ -41,7 +46,7 @@ public class StudentController : Controller
             return View(model);
         }
 
-        return RedirectToAction(nameof(Index));
+        return RedirectToAction("Success");
     }
 
     [AllowAnonymous]

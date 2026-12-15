@@ -81,6 +81,7 @@ package Models{
         package Views {
             class Index as "Index.cshtml"
             class StudentLogin as "StudentLogin.cshtml"
+            class Success as "Success.cshtml"
         }
 
         StudentController --> StudentService :Uses

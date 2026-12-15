@@ -60,7 +60,7 @@ public class SessionDao
 
         if (!(assignments is null))
         {
-            assignments.Attended = Attended.Not_Recorded;
+            assignments.Attended = Attended.Present;
             assignments.UpdatedBy = studentNumber;
             assignments.UpdatedOn = new DateTime();
             await _context.SaveChangesAsync(cancellationToken);
